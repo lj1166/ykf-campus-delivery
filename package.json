@@ -1,0 +1,19 @@
+{
+  "name": "ykf-campus-delivery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "校园/宿舍场景的微信小程序点餐与配送系统，基于微信云开发（云函数 + 云数据库 + 云存储）全栈实现",
+  "keywords": [
+    "wechat-miniprogram",
+    "cloudbase",
+    "wx-cloud",
+    "takeaway",
+    "ordering-system",
+    "vant-weapp"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "stats": "node scripts/stats.js",
+    "check:secrets": "node scripts/check-secrets.js"
+  }
+}

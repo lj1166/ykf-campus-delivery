@@ -1,0 +1,76 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "compileType": "miniprogram",
+  "srcMiniprogramRoot": "miniprogram/",
+  "projectname": "ykf-campus-delivery",
+  "appid": "touristappid",
+  "libVersion": "2.20.1",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXSS": true,
+    "nodeModules": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "miniprogramNpmDistDir": "./miniprogram",
+        "packageJsonPath": "./miniprogram/package.json"
+      }
+    ],
+    "preloadBackgroundData": false,
+    "coverView": true,
+    "autoAudits": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "useIsolateContext": true,
+    "useCompilerModule": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "首页",
+          "pathName": "pages/home/home",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "点餐分类",
+          "pathName": "pages/categories/categories",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "结算页",
+          "pathName": "pages/checkout/checkout",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "商家端-订单",
+          "pathName": "admin/orders/orders",
+          "query": "",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}

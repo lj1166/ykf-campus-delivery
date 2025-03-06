@@ -1,0 +1,8 @@
+{
+  "name": "ykf-miniprogram",
+  "version": "1.0.0",
+  "description": "小程序端依赖（Vant Weapp UI 组件库）",
+  "dependencies": {
+    "@vant/weapp": "^1.11.7"
+  }
+}

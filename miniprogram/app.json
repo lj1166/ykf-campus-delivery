@@ -1,0 +1,106 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/order/order",
+    "pages/profile/profile",
+    "pages/categories/categories",
+    "pages/search/search",
+    "pages/checkout/checkout",
+    "pages/product-detail/product-detail",
+    "pages/coupon/coupon"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "微信配送小程序",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1296db",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tabBar_icons/shouye.png",
+        "selectedIconPath": "images/tabBar_icons/shouyexz.png"
+      },
+      {
+        "pagePath": "pages/categories/categories",
+        "text": "分类",
+        "iconPath": "images/tabBar_icons/fl.png",
+        "selectedIconPath": "images/tabBar_icons/flxz.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订单",
+        "iconPath": "images/tabBar_icons/dd.png",
+        "selectedIconPath": "images/tabBar_icons/ddxz.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "selectedIconPath": "images/tabBar_icons/wd.png",
+        "iconPath": "images/tabBar_icons/wdxz.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于配送地址的确认"
+    }
+  },
+  "subpackages": [
+    {
+      "root": "admin",
+      "pages": [
+        "login/login",
+        "orders/orders",
+        "rider/rider",
+        "home/home",
+        "product/product",
+        "category/category",
+        "goods/goods",
+        "search/search",
+        "banners/banners",
+        "coupon/coupon",
+        "points/points",
+        "statistics/statistics"
+      ]
+    },
+    {
+      "root": "me",
+      "name": "我的",
+      "pages": [
+        "recharge/recharge",
+        "points/points",
+        "about/about",
+        "invite/invite"
+      ]
+    }
+  ],
+  "usingComponents": {
+    "van-button": "@vant/weapp/button/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-loading": "@vant/weapp/loading/index"
+  },
+  "useExtendedLib": {
+    "weui": true
+  },
+  "requiredBackgroundModes": ["audio"],
+  "resizable": false,
+  "darkmode": false,
+  "debug": false,
+  "networkTimeout": {
+    "request": 60000,
+    "connectSocket": 60000,
+    "uploadFile": 60000,
+    "downloadFile": 60000
+  },
+  "functionalPages": false
+}

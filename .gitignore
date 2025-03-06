@@ -1,0 +1,31 @@
+# 依赖
+node_modules/
+miniprogram/miniprogram_npm/
+**/miniprogram_npm/
+package-lock.json.bak
+
+# 微信开发者工具
+project.private.config.json
+.wechatIde/
+
+# IDE / 系统
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.suo
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+yarn-error.log
+*.tmp
+*.bak
+et --hard *
+
+# 本地环境与密钥
+.env
+.env.*
+miniprogram/config/local.js
+cloudfunctions/**/config.local.js
