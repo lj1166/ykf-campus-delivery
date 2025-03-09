@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- 标签页 -->
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" sticky>
+    <van-tab wx:for="{{ tabs }}" wx:key="index" title="{{ item }}">
+      <!-- 加载状态 -->
+      <van-loading wx:if="{{ loading }}" class="loading" />
+      
+      <!-- 优惠券列表 -->
+      <view class="coupon-list" wx:else>
+        <view wx:if="{{ !coupons.length }}" class="empty-tip">
+          暂无优惠券
+        </view>
+        <view class="coupon-item {{ activeTab === 2 ? 'expired' : '' }}" 
+              wx:for="{{ coupons }}" 
+              wx:key="_id">
+          <view class="coupon-content">
+            <view class="coupon-left">
+              <view class="coupon-value">
+                <text class="symbol">¥</text>
+                <text class="amount">{{ item.value }}</text>
+              </view>
+              <view class="coupon-condition">
+                满{{ item.min_purchase }}可用
+              </view>
+            </view>
+            <view class="coupon-right">
+              <view class="coupon-name">{{ item.name }}</view>
+              <view class="coupon-time">{{ item.validDateRange }}</view>
+              <view class="coupon-status">
+                <block wx:if="{{ activeTab === 0 }}">
+                  <text wx:if="{{ isSelectMode && item.min_purchase > orderAmount }}" class="unavailable">
+                    订单金额不满足条件
+                  </text>
+                  <text wx:else>可使用</text>
+                </block>
+                <text wx:elif="{{ activeTab === 1 }}" class="used">已使用</text>
+                <text wx:else class="expired">已过期</text>
+              </view>
+            </view>
+          </view>
+          <!-- 使用按钮 -->
+          <view class="coupon-action" wx:if="{{ activeTab === 0 }}">
+            <block wx:if="{{ isSelectMode }}">
+              <button 
+                class="use-btn {{ item.min_purchase <= orderAmount ? 'available' : 'disabled' }}"
+                bindtap="selectCoupon"
+                data-index="{{index}}"
+                disabled="{{ item.min_purchase > orderAmount }}"
+              >
+                立即使用
+              </button>
+            </block>
+            <block wx:else>
+              <button 
+                class="use-btn available"
+                bindtap="goToCategories"
+                data-coupon="{{item}}"
+              >
+                去使用
+              </button>
+            </block>
+          </view>
+        </view>
+      </view>
+    </van-tab>
+  </van-tabs>
+</view>

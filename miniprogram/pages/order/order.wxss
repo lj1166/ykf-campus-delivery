@@ -1,0 +1,271 @@
+.container {
+  min-height: 100vh;
+  background-color: #f7f8fa;
+  padding-bottom: env(safe-area-inset-bottom);
+  width: 100%;
+}
+
+/* 标签页样式 */
+.order-tabs {
+  background-color: #fff !important;
+  width: 100vw !important;
+  margin-left: -16rpx;
+  margin-right: -16rpx;
+}
+
+.order-tab {
+  flex: 1 !important;
+  min-width: 25% !important;
+  padding: 0 2rpx !important;
+}
+
+.order-tab-active {
+  font-weight: bold !important;
+  color: #ee0a24 !important;
+}
+
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 内容区域样式 */
+.order-scroll {
+  height: calc(100vh - 44px - env(safe-area-inset-bottom));
+  width: 100vw;
+  margin-left: -16rpx;
+  margin-right: -16rpx;
+}
+
+.order-list {
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.loading {
+  text-align: center;
+  padding: 16rpx;
+  background: transparent;
+}
+
+.empty-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx 0;
+  color: #969799;
+  font-size: 28rpx;
+}
+
+.empty-tip van-icon {
+  margin-bottom: 12rpx;
+}
+
+.order-item {
+  background: #ffffff;
+  margin: 12rpx 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  width: calc(100% - 32rpx);
+  box-sizing: border-box;
+  border-radius: 12rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.order-id {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.order-status {
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.order-status.pending {
+  color: #ff976a;
+  background: #fff7e6;
+}
+
+.order-status.delivering {
+  color: #07c160;
+  background: #e8f7e8;
+}
+
+.order-status.completed {
+  color: #323233;
+  background: #f5f5f5;
+}
+
+.order-content {
+  padding: 12rpx 0;
+}
+
+.goods-list {
+  margin-bottom: 12rpx;
+}
+
+.goods-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8rpx 0;
+}
+
+.goods-info {
+  flex: 1;
+  padding-right: 12rpx;
+}
+
+.goods-name {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 4rpx;
+}
+
+.goods-specs {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.goods-specs text {
+  margin-right: 8rpx;
+  background: #f5f5f5;
+  padding: 2rpx 6rpx;
+  border-radius: 4rpx;
+  color: #576b95;
+}
+
+.goods-price {
+  text-align: right;
+  font-size: 30rpx;
+  color: #ee0a24;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.goods-quantity {
+  font-size: 26rpx;
+  color: #666;
+  margin-left: 6rpx;
+  font-weight: normal;
+}
+
+.order-info {
+  background: #f8f8f8;
+  border-radius: 6rpx;
+  padding: 12rpx;
+  margin: 12rpx 0;
+}
+
+.info-item {
+  display: flex;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 2rpx;
+}
+
+.info-item .label {
+  color: #666;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.info-item text:last-child {
+  flex: 1;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 配送时间特别显眼 */
+.info-item:nth-child(3) text:last-child {
+  color: #576b95;
+  font-weight: bold;
+}
+
+/* 开始配送时间 */
+.info-item:nth-child(4) text:last-child {
+  color: #07c160;
+  font-weight: bold;
+}
+
+.order-amount {
+  text-align: right;
+  padding: 12rpx 0;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.discount {
+  font-size: 26rpx;
+  color: #07c160;
+  margin-bottom: 6rpx;
+}
+
+.total {
+  font-size: 28rpx;
+  color: #1a1a1a;
+}
+
+.price {
+  color: #ee0a24;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-left: 6rpx;
+}
+
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12rpx;
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+/* 按钮样式 */
+.van-button {
+  border-radius: 999px !important;
+  padding: 0 20rpx !important;
+  height: 60rpx !important;
+  line-height: 58rpx !important;
+}
+
+.van-button--danger {
+  background: #ee0a24 !important;
+  border-color: #ee0a24 !important;
+}
+
+.van-button--plain.van-button--danger {
+  color: #ee0a24 !important;
+  background: #fff !important;
+}
+
+/* 加载更多样式 */
+.load-more {
+  text-align: center;
+  padding: 12rpx;
+  color: #969799;
+  font-size: 24rpx;
+  background: transparent;
+}
+
+/* 优化滚动性能 */
+page {
+  -webkit-overflow-scrolling: touch;
+}

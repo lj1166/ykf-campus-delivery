@@ -1,0 +1,211 @@
+/* 整个页面的容器样式，使用flex布局，垂直方向排列 */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f7f8fa;
+}
+
+/* 顶部用户信息区域容器，包含头像和昵称 */
+.container-1 {
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #ffffff;
+  height: 350rpx;
+  margin-bottom: -80rpx;
+}
+
+/* 头像按钮的圆形容器样式 */
+.circle-btn {
+  width: 350rpx;
+  height: 350rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+/* 头像按钮的基础样式，去除默认的按钮样式 */
+.user-icon {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 头像图片样式，确保图片完全填充圆形区域 */
+.user-icon image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 昵称容器样式 */
+.nickname-container {
+  margin-top: 40rpx;
+}
+
+/* 昵称文本样式 */
+.nickname-text {
+  font-size: 50rpx;
+  color: #333;
+}
+
+/* 用户数据展示区域容器，包含余额、积分、优惠券 */
+.container-2 {
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx 0;
+  background-color: #ffffff;
+  margin-top: 20rpx;
+}
+
+/* 单个数据项的样式 */
+.data-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 数据数值的文本样式 */
+.number-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 数据标签的文本样式 */
+.label-text {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+/* 功能列表区域容器 */
+.container-3 {
+  flex: 1;
+  margin-top: 20rpx;
+  background-color: #ffffff;
+  height: calc(100vh - 560rpx);
+}
+
+/* 第一个列表项的特殊样式 */
+.first-cell {
+  margin-top: 0;
+}
+
+/* 昵称输入框样式 */
+.nickname-input {
+  width: 90%;
+  height: 80rpx;
+  margin: 30rpx auto;
+  padding: 0 30rpx;
+  border: 2rpx solid #eee;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+/* 圆形按钮的详细样式设置 */
+.circle-btn {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background-color: #fff;
+  margin: 4rpx;
+  flex: 0.65;
+  padding: 0;
+  line-height: 160rpx;
+  font-size: 28rpx;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 圆形按钮内的图片样式 */
+.circle-btn image {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+}
+
+/* 用户头像按钮的样式重置 */
+.user-icon {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 用户头像图片的样式设置 */
+.user-icon image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* 长方形按钮基础样式 */
+.contact-btn {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: transparent;
+  border: none;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding-right: 4rpx;
+}
+
+.contact-btn::after {
+  border: none;
+}
+.rect-btn {
+  width: calc(100% - 8rpx);
+  background-color: #fff;
+  margin: 4rpx;
+  flex: 0.35;
+  padding: 0;
+}
+/* 联系客服按钮样式 */
+.contact-btn {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: none;
+  border: none;
+  line-height: normal;
+}
+
+.contact-btn::after {
+  border: none;
+}
+
+.contact-btn van-cell {
+  width: 100%;
+}
+.rect-btn {
+  width: calc(100% - 8rpx);
+  background-color: #fff;
+  margin: 4rpx;
+  flex: 0.35;
+  padding: 0;
+}

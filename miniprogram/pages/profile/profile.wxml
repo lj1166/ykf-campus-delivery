@@ -1,0 +1,114 @@
+<view class="page-container">
+  <view class="container-1">
+    <view class="circle-btn">
+      <button class="user-icon" bindtap="onChooseImage">
+        <image src="{{avatarFileID || '../../images/SolarUserCircleBold.png'}}" mode="aspectFill"/>
+      </button>
+    </view>
+    <view class="nickname-container" bindtap="showNicknameInput">
+      <text class="nickname-text">{{nickname}}</text>
+    </view>
+  </view>
+
+  <view class="container-2">
+    <view class="data-item">
+      <text class="number-text">{{balance || 0}}</text>
+      <text class="label-text">余额</text>
+    </view>
+    <view class="data-item">
+      <text class="number-text">{{points || 0}}</text>
+      <text class="label-text">积分</text>
+    </view>
+    <view class="data-item">
+      <text class="number-text">{{coupons}}</text>
+      <text class="label-text">优惠券</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="container-3">
+      <van-cell title="我的宿舍地址" is-link custom-class="first-cell" bindtap="showAddressDialog">
+        <van-icon slot="icon" name="location-o" color="#ff0000" size="20px" />
+      </van-cell>
+      <van-cell title="我的微信群号" is-link custom-class="first-cell" bindtap="showGroupDialog">
+        <van-icon slot="icon" name="wechat" color="#ff0000" size="20px" />
+      </van-cell>
+      <van-cell title="充值中心" is-link bindtap="goToRecharge">
+        <van-icon slot="icon" name="balance-o" color="#ff0000" size="20px" />
+      </van-cell>
+      <van-cell title="我的邀请码" is-link bindtap="goToInvite">
+        <van-icon slot="icon" name="qr" color="#ff0000" size="20px" />
+      </van-cell>
+      <van-cell title="签到中心" is-link>
+        <van-icon slot="icon" name="sign" color="#ff0000" size="20px" />
+      </van-cell>
+      <van-cell title="积分商城" is-link bindtap="goToPoints">
+        <van-icon slot="icon" name="shop-o" color="#ff0000" size="20px" />
+      </van-cell>
+      <van-cell title="我的优惠券" is-link bindtap="goToCoupon">
+        <van-icon slot="icon" name="coupon-o" color="#ff0000" size="20px" />
+      </van-cell>
+      <button class="contact-btn" open-type="contact" bindcontact="handleContact">
+        <van-cell title="联系客服" is-link>
+          <van-icon slot="icon" name="service-o" color="#ff0000" size="20px" />
+        </van-cell>
+      </button>
+      <van-cell title="关于我们" is-link bindtap="goToAbout">
+        <van-icon slot="icon" name="info-o" color="#ff0000" size="20px" />
+      </van-cell>
+      <van-cell title="配送员入口" is-link bindtap="goToRider">
+        <van-icon slot="icon" name="send-gift-o" color="#ff0000" size="20px" />
+      </van-cell>
+      <van-cell title="商家中心" is-link bindtap="goToAdmin">
+        <van-icon slot="icon" name="manager-o" color="#ff0000" size="20px" />
+      </van-cell>
+    </scroll-view>
+</view>
+
+<van-dialog
+  use-slot
+  title="设置昵称"
+  show="{{ showNicknameDialog }}"
+  show-cancel-button
+  bind:close="closeNicknameDialog"
+  bind:confirm="onNickNameReview"
+>
+  <input type="nickname" class="nickname-input" placeholder="请输入昵称" model:value="{{nickname}}" />
+</van-dialog>
+
+<van-dialog
+  use-slot
+  title="设置宿舍地址"
+  show="{{ showAddressDialog }}"
+  show-cancel-button
+  bind:close="closeAddressDialog"
+  bind:confirm="onAddressConfirm"
+>
+  <view style="padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+    <van-field
+      label="宿舍号"
+      model:value="{{ dormitoryNum }}"
+      placeholder="请输入宿舍号"
+    />
+    <van-field
+      label="门牌号"
+      model:value="{{ roomNumber }}"
+      placeholder="请输入门牌号"
+    />
+  </view>
+</van-dialog>
+
+<van-dialog
+  use-slot
+  title="设置微信群号"
+  show="{{ showGroupDialog }}"
+  show-cancel-button
+  bind:close="closeGroupDialog"
+  bind:confirm="onGroupConfirm"
+>
+  <view style="padding: 20px;">
+    <van-field
+      model:value="{{ qunhao }}"
+      placeholder="请输入微信群号"
+    />
+  </view>
+</van-dialog>

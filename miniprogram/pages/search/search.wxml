@@ -1,0 +1,141 @@
+<view class="container">
+  <!-- 搜索头部 -->
+  <view class="search-header">
+    <view class="back-btn" bindtap="goBack">
+      <van-icon name="arrow-left" size="20px" color="#333"/>
+    </view>
+    
+    <view class="search-input-container flex-grow">
+      <van-search
+        value="{{ searchValue }}"
+        placeholder="请输入搜索关键词"
+        bind:change="handleSearchInput"
+        bind:search="handleSearch"
+        focus="{{true}}"
+        background="#fff"
+        shape="round"
+        custom-class="search-input full-width"
+      />
+    </view>
+  </view>
+
+  <!-- 搜索历史 -->
+  <view class="history-section" wx:if="{{!showResults && historySearch.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">搜索历史</text>
+      <view class="clear-btn" bindtap="clearHistory">
+        <van-icon name="delete" size="14px" />
+        <text>清空</text>
+      </view>
+    </view>
+    <view class="history-tags">
+      <view class="history-tag" 
+        wx:for="{{historySearch}}" 
+        wx:key="*this"
+        bindtap="onHistoryItemClick"
+        data-keyword="{{item}}">
+        <van-icon name="clock-o" size="14px" class="history-icon" />
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-results" wx:if="{{showResults}}">
+    <view class="result-header" wx:if="{{searchResults.length > 0}}">
+      找到相关商品 {{searchResults.length}} 件
+    </view>
+
+    <view class="goods-list">
+      <view class="goods-item" wx:for="{{searchResults}}" wx:key="_id">
+        <view class="goods-image-container" bindtap="onGoodsClick" data-id="{{item._id}}">
+          <image class="goods-image" src="{{item.cachedImage || item.image}}" mode="aspectFill" lazy-load="true"></image>
+        </view>
+        <view class="goods-info" bindtap="onGoodsClick" data-id="{{item._id}}">
+          <view class="goods-name text-ellipsis">{{item.name}}</view>
+          <view class="goods-description text-ellipsis-2">{{item.description}}</view>
+          <view class="goods-bottom">
+            <view class="goods-price">¥{{item.price}}</view>
+            <van-button 
+              custom-class="select-btn" 
+              size="small" 
+              round 
+              type="primary" 
+              catch:tap="onSelectGoods"
+              data-goods="{{item}}"
+            >选择</van-button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-status" wx:if="{{loading && hasMore}}">
+      <van-loading size="24px">加载中...</van-loading>
+    </view>
+    
+    <!-- 无更多数据 -->
+    <view class="loading-status" wx:if="{{!hasMore && searchResults.length > 0}}">
+      没有更多商品了
+    </view>
+
+    <!-- 无结果提示 -->
+    <view class="empty-result" wx:if="{{showEmpty}}">
+      <image class="empty-image" src="/images/empty.png" mode="aspectFit"></image>
+      <view class="empty-text">没有找到与"{{searchValue}}"相关的商品</view>
+      <view class="empty-tips">换个关键词试试吧~</view>
+    </view>
+  </view>
+
+  <!-- 规格选择弹窗 -->
+  <van-popup
+    show="{{ showSkuPopup }}"
+    position="bottom"
+    round
+    custom-style="max-height: 80%"
+    bind:close="onCloseSkuPopup"
+  >
+    <view class="sku-popup">
+      <view class="sku-header">
+        <image class="sku-image" src="{{ currentGoods.image }}" mode="aspectFill"/>
+        <view class="sku-info">
+          <view class="sku-name">{{ currentGoods.name }}</view>
+          <view class="sku-price">
+            <text>总价：</text>
+            <text>¥{{ selectedPrice }}</text>
+          </view>
+        </view>
+        <van-icon name="cross" class="close-icon" bind:tap="onCloseSkuPopup" />
+      </view>
+      
+      <view class="specs-container">
+        <view class="spec-type" 
+          wx:for="{{currentGoods.specs}}" 
+          wx:key="type" 
+          wx:for-index="typeIndex"
+        >
+          <view class="spec-title">{{item.type}}</view>
+          <view class="spec-values">
+            <view 
+              class="spec-value {{selectedSpecs[typeIndex+'-'+valueIndex] ? 'selected' : ''}}"
+              wx:for="{{item.values}}" 
+              wx:for-item="valueItem"
+              wx:for-index="valueIndex"
+              wx:key="id"
+              data-type-index="{{typeIndex}}"
+              data-value-index="{{valueIndex}}"
+              bindtap="onSelectSpec"
+            >
+              {{valueItem.value}}
+              <text wx:if="{{valueItem.price}}">+¥{{valueItem.price}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="sku-footer">
+        <van-button type="primary" block round bind:tap="onAddToCart">加入购物车</van-button>
+      </view>
+    </view>
+  </van-popup>
+</view> 

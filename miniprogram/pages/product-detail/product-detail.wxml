@@ -1,0 +1,109 @@
+<view class="container">
+  <!-- 加载中状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <van-loading size="24px">加载中...</van-loading>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-container" wx:elif="{{!goods}}">
+    <van-icon name="warning-o" size="48px" color="#999" />
+    <view class="error-text">商品信息加载失败</view>
+    <van-button type="default" size="small" bind:tap="onRetry">重试</van-button>
+  </view>
+
+  <!-- 商品详情内容 -->
+  <view class="product-container" wx:else>
+    <!-- 商品图片 -->
+    <image 
+      class="product-image" 
+      src="{{ goods.cachedImage || goods.image }}" 
+      mode="aspectFill"
+      binderror="onImageError"
+      bindtap="onPreviewImage"
+      webp="true"
+    ></image>
+
+    <!-- 商品信息 -->
+    <view class="product-info">
+      <view class="product-name">{{ goods.name }}</view>
+      <view class="product-price">¥{{ goods.price }}</view>
+    </view>
+
+    <!-- 商品详情 -->
+    <view class="product-details">
+      <view class="details-title">商品详情</view>
+      <view class="details-content">
+        <!-- 如果有详细描述，显示详细描述 -->
+        <rich-text wx:if="{{goods.content}}" nodes="{{goods.content}}"></rich-text>
+        <!-- 如果没有详细描述，显示基本描述 -->
+        <view wx:else>{{ goods.description || '暂无详细介绍' }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部栏 -->
+  <view class="footer-bar">
+    <van-button 
+      type="primary" 
+      round 
+      custom-class="select-btn"
+      bind:tap="onSelectGoods"
+    >选择规格</van-button>
+  </view>
+
+  <!-- 规格选择弹窗 (复用categories页面的组件) -->
+  <van-popup
+    show="{{ showSkuPopup }}"
+    position="bottom"
+    round
+    custom-style="max-height: 80%"
+    bind:close="onCloseSkuPopup"
+  >
+    <view class="sku-popup">
+      <view class="sku-header">
+        <image class="sku-image" src="{{ goods.cachedImage || goods.image }}" mode="aspectFill"/>
+        <view class="sku-info">
+          <view class="sku-name">{{ goods.name }}</view>
+          <view class="sku-price">
+            <text>总价：</text>
+            <text>¥{{ selectedPrice }}</text>
+          </view>
+        </view>
+        <van-icon name="cross" class="close-icon" bind:tap="onCloseSkuPopup" />
+      </view>
+      
+      <view class="specs-container">
+        <view class="spec-type" 
+          wx:for="{{goods.specs}}" 
+          wx:key="index"
+          wx:for-index="typeIndex"
+        >
+          <view class="spec-title">{{item.type}}</view>
+          <view class="spec-values">
+            <view 
+              class="spec-value {{selectedSpecs[typeIndex+'-'+valueIndex] ? 'selected' : ''}}"
+              wx:for="{{item.values}}" 
+              wx:for-item="valueItem"
+              wx:for-index="valueIndex"
+              wx:key="valueIndex"
+              data-type-index="{{typeIndex}}"
+              data-value-index="{{valueIndex}}"
+              bindtap="onSelectSpec"
+            >
+              {{valueItem.value}}
+              <text wx:if="{{valueItem.price}}">+¥{{valueItem.price}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="price-section">
+          <view class="selected-price">总价：¥{{selectedPrice}}</view>
+        </view>
+      </view>
+      
+      <view class="sku-footer">
+        <van-button type="primary" block round bind:tap="onAddToCart">加入购物车</van-button>
+      </view>
+    </view>
+  </van-popup>
+</view> 

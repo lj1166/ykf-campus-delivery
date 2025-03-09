@@ -1,0 +1,155 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.loading {
+  margin: 20px auto;
+  text-align: center;
+}
+
+.empty-tip {
+  text-align: center;
+  color: #999;
+  padding: 40px 0;
+}
+
+.coupon-list {
+  padding: 16px;
+}
+
+.coupon-item {
+  background: #fff;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.coupon-content {
+  display: flex;
+  padding: 16px;
+  position: relative;
+}
+
+.coupon-content::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #f0f0f0;
+}
+
+.coupon-left {
+  flex: none;
+  width: 120px;
+  text-align: center;
+  border-right: 1px dashed #eee;
+  padding-right: 16px;
+}
+
+.coupon-value {
+  color: #ff4d4f;
+  margin-bottom: 8px;
+}
+
+.coupon-value .symbol {
+  font-size: 20px;
+}
+
+.coupon-value .amount {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.coupon-condition {
+  font-size: 12px;
+  color: #999;
+}
+
+.coupon-right {
+  flex: 1;
+  padding-left: 16px;
+}
+
+.coupon-name {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.coupon-time {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.coupon-status {
+  font-size: 14px;
+}
+
+.coupon-status .unavailable {
+  color: #ff4d4f;
+}
+
+.coupon-status .used {
+  color: #999;
+}
+
+.coupon-status .expired {
+  color: #999;
+}
+
+.coupon-action {
+  padding: 12px 16px;
+  text-align: right;
+  background: #fafafa;
+}
+
+.use-btn {
+  display: inline-block;
+  padding: 6px 16px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: none;
+  outline: none;
+}
+
+.use-btn.available {
+  background: #ff4d4f;
+  color: #fff;
+}
+
+.use-btn.disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.expired {
+  opacity: 0.6;
+}
+
+/* 优惠券左侧装饰圆点 */
+.coupon-content::before,
+.coupon-content::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #f5f5f5;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.coupon-content::before {
+  left: -8px;
+}
+
+.coupon-content::after {
+  right: -8px;
+} 

@@ -1,0 +1,350 @@
+/* pages/search/search.wxss */
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f7f8fa;
+}
+
+.search-header {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  background: #fff;
+  width: 100%;
+}
+
+.back-btn {
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-container {
+  flex: 1;
+  width: 100%;
+}
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+.full-width {
+  width: 100% !important;
+}
+
+/* 覆盖vant搜索框样式 */
+.van-search {
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.van-search__content {
+  width: 100% !important;
+}
+
+.van-search__action {
+  color: #1989fa !important;
+  font-weight: 500 !important;
+}
+
+.history-section {
+  background-color: #fff;
+  padding: 24rpx 32rpx;
+  margin-top: 20rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+  height: 28rpx;
+  width: 8rpx;
+  background-color: #1989fa;
+  border-radius: 4rpx;
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: #999;
+  display: flex;
+  align-items: center;
+}
+
+.clear-btn text {
+  margin-left: 8rpx;
+}
+
+.history-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.history-tag {
+  padding: 12rpx 24rpx;
+  background-color: #f5f7fa;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #333;
+  margin-right: 20rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.history-tag:active {
+  background-color: #e8f0fe;
+}
+
+.history-icon {
+  margin-right: 8rpx;
+  color: #999;
+}
+
+.search-results {
+  flex: 1;
+  padding: 20rpx;
+}
+
+.result-header {
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+/* 商品列表样式 */
+.goods-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 10rpx;
+}
+
+.goods-item {
+  width: 345rpx;  /* 固定宽度 */
+  height: 460rpx; /* 固定高度 */
+  margin-bottom: 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.goods-image-container {
+  width: 100%;
+  height: 240rpx; /* 固定图片容器高度 */
+  overflow: hidden;
+}
+
+.goods-image {
+  width: 100%;
+  height: 100%;
+}
+
+.goods-info {
+  padding: 16rpx;
+  height: 204rpx; /* 固定信息区域高度 */
+  display: flex;
+  flex-direction: column;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  line-height: 1.3;
+}
+
+.goods-description {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.goods-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.goods-price {
+  font-size: 30rpx;
+  color: #ff4500;
+  font-weight: bold;
+}
+
+.select-btn {
+  margin-left: auto;
+}
+
+/* 文本溢出处理 */
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loading-status {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.empty-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-image {
+  width: 240rpx;
+  height: 240rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.empty-tips {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 修改规格选择弹窗样式 */
+.sku-popup {
+  padding: 24rpx;
+  border-radius: 24rpx 24rpx 0 0;
+}
+
+.sku-header {
+  display: flex;
+  position: relative;
+  padding-bottom: 24rpx;
+  border-bottom: 1px solid #eee;
+}
+
+.sku-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  margin-right: 24rpx;
+}
+
+.sku-info {
+  flex: 1;
+}
+
+.sku-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.sku-price {
+  color: #ff4444;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.close-icon {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 20rpx;
+}
+
+.specs-container {
+  padding: 20rpx;
+}
+
+.spec-type {
+  margin-bottom: 20rpx;
+  border: 2rpx solid #333333;  /* 添加灰黑色边框 */
+  border-radius: 8rpx;
+  padding: 12rpx;
+}
+
+.spec-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  font-weight: bold;  /* 加粗规格类型 */
+}
+
+.spec-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-left: 20rpx;  /* 添加左边距 */
+}
+
+.spec-value {
+  padding: 12rpx 24rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #666;
+  background: #fff;
+  position: relative;
+  display: inline-block;
+  margin: 8rpx;
+}
+
+.spec-value.selected {
+  color: #fff !important;
+  border-color: #1989fa !important;
+  background-color: #1989fa !important;
+}
+
+.price-section {
+  padding: 20rpx;
+  border-top: 2rpx solid #f5f5f5;
+}
+
+.selected-price {
+  color: #ff4444;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.sku-footer {
+  padding-top: 24rpx;
+  border-top: 1px solid #eee;
+} 

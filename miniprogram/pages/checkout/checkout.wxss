@@ -1,0 +1,578 @@
+/* pages/checkout/checkout.wxss */
+.checkout-container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 150rpx;
+}
+
+/* 地址部分 */
+.address-section {
+  background-color: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.address-icon {
+  width: 40rpx;
+  margin-right: 20rpx;
+}
+
+.address-icon image {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.address-content {
+  flex: 1;
+}
+
+.address-title {
+  font-size: 30rpx;
+  margin-bottom: 10rpx;
+}
+
+.name {
+  font-weight: bold;
+  margin-right: 20rpx;
+}
+
+.address-detail {
+  color: #666;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.address-placeholder {
+  color: #999;
+  font-size: 30rpx;
+}
+
+.address-arrow {
+  width: 40rpx;
+}
+
+.address-arrow image {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+/* 配送部分 */
+.delivery-section {
+  background-color: #fff;
+  padding: 30rpx;
+  margin-bottom: 2rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.delivery-title {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.delivery-value {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.delivery-value image {
+  width: 30rpx;
+  height: 30rpx;
+  margin-left: 10rpx;
+}
+
+/* 商品列表 */
+.goods-section {
+  background-color: #fff;
+  padding: 30rpx;
+  margin: 20rpx 0;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.cart-item {
+  display: flex;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  background: #fff;
+}
+
+.cart-item-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  margin-right: 24rpx;
+}
+
+.cart-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cart-item-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.cart-item-specs {
+  font-size: 24rpx;
+  color: #999;
+  margin: 10rpx 0;
+}
+
+.spec-box {
+  background-color: #f7f7f7;
+  border-radius: 6rpx;
+  padding: 6rpx 12rpx;
+  display: inline-block;
+  margin-bottom: 12rpx;
+}
+
+.spec-text {
+  color: #666;
+  margin-right: 8rpx;
+  line-height: 32rpx;
+  font-size: 24rpx;
+}
+
+.cart-item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-item-price {
+  font-size: 28rpx;
+  color: #ff6b6b;
+}
+
+.cart-item-quantity {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 优惠券 */
+.coupon-section {
+  background-color: #fff;
+  padding: 30rpx;
+  margin-bottom: 2rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coupon-title {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.coupon-value {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.coupon-value image {
+  width: 30rpx;
+  height: 30rpx;
+  margin-left: 10rpx;
+}
+
+/* 备注 */
+.remark-section {
+  background: #fff;
+  padding: 24rpx;
+  margin-top: 20rpx;
+}
+
+.remark-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.remark-input-container {
+  position: relative;
+  border: 1rpx solid #eee;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  background: #fff;
+}
+
+.remark-textarea {
+  width: 100%;
+  min-height: 80rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+  color: #333;
+}
+
+.remark-count {
+  position: absolute;
+  bottom: 10rpx;
+  right: 20rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 费用明细 */
+.fee-section {
+  background-color: #fff;
+  padding: 30rpx;
+}
+
+.fee-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 选择器样式 */
+.selector-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.time-selector, .method-selector {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  z-index: 101;
+  border-radius: 20rpx 20rpx 0 0;
+  overflow: hidden;
+}
+
+.selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.close-btn {
+  font-size: 40rpx;
+  color: #999;
+}
+
+.selector-content {
+  padding: 20rpx 30rpx;
+  max-height: 600rpx;
+  overflow-y: auto;
+}
+
+.time-option, .method-option {
+  padding: 30rpx 0;
+  font-size: 28rpx;
+  color: #333;
+  border-bottom: 1rpx solid #eee;
+}
+
+.selected {
+  color: #ff6b6b;
+}
+
+/* 自定义底部结算栏样式 */
+.custom-submit-bar {
+  padding-bottom: 0 !important;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+.custom-button {
+  background-color: #FBD297 !important;
+  color: #000000 !important;
+  font-weight: normal !important;
+  border: none !important;
+  width: 200rpx !important;
+  height: 80rpx !important;
+  line-height: 80rpx !important;
+  border-radius: 40rpx !important;
+  font-size: 28rpx !important;
+}
+
+.custom-price {
+  color: #ee0a24 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  padding-left: 16px !important;
+}
+
+.custom-bar {
+  padding: 8px 0 !important;
+}
+
+.tip-text {
+  color: #999999;
+  font-size: 24rpx;
+  margin-left: 24rpx;
+}
+
+/* 覆盖 van-submit-bar 的默认样式 */
+.submit-bar-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* 地址部分 */
+.address-group {
+  margin: 20rpx 0 !important;
+}
+
+.address-cell {
+  padding: 32rpx 24rpx !important;
+}
+
+.address-title {
+  font-size: 32rpx !important;
+  margin-bottom: 8rpx !important;
+}
+
+.address-label {
+  color: #666 !important;
+}
+
+/* 配送信息 */
+.delivery-group {
+  margin: 20rpx 0 !important;
+}
+
+.delivery-cell {
+  padding: 24rpx !important;
+}
+
+/* 选择器样式优化 */
+.van-picker__toolbar {
+  height: 88rpx !important;
+}
+
+.van-picker__title {
+  font-size: 32rpx !important;
+  font-weight: 500 !important;
+}
+
+.van-picker__confirm {
+  color: #FBD297 !important;
+}
+
+.room-number {
+  margin-left: 160rpx;
+  position: relative;
+}
+
+/* 可以添加一个分隔点 */
+.room-number::before {
+  content: "•";
+  position: absolute;
+  left: -80rpx;
+  color: #999;
+}
+
+/* 时间选择器样式 */
+.time-selector-container {
+  padding: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.time-selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.time-selector-header .title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.time-selector-header .cancel-btn {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.time-selector-header .confirm-btn {
+  font-size: 30rpx;
+  color: #07c160;
+}
+
+.time-selector-content {
+  padding: 0;
+  background-color: #fff;
+}
+
+/* 修改选择器内容的布局为纵向排列 */
+.time-selector-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-selector {
+  border-bottom: 1rpx solid #eee;
+}
+
+.time-selector {
+  border-bottom: 1rpx solid #eee;
+}
+
+.picker-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 30rpx;
+  min-height: 30rpx;
+}
+
+.picker-item .label {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.value-container {
+  display: flex;
+  align-items: center;
+}
+
+.picker-item .value {
+  font-size: 30rpx;
+  color: #07c160;
+  margin-right: 10rpx;
+}
+
+/* 底部结算栏样式 */
+.submit-bar-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.price-section {
+  display: flex;
+  align-items: center;
+  order: -1; /* 确保价格部分在最左边 */
+}
+
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.balance-btn {
+  min-width: 200rpx !important;
+  height: 80rpx !important;
+  line-height: 80rpx !important;
+  border-radius: 40rpx !important;
+  font-size: 28rpx !important;
+  background-color: #1989fa !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: normal !important;
+  padding: 0 30rpx !important;
+  box-shadow: 0 4rpx 8rpx rgba(25, 137, 250, 0.2);
+}
+
+.wechat-btn {
+  min-width: 200rpx !important;
+  height: 80rpx !important;
+  line-height: 80rpx !important;
+  border-radius: 40rpx !important;
+  font-size: 28rpx !important;
+  background-color: #07c160 !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: normal !important;
+  padding: 0 30rpx !important;
+  box-shadow: 0 4rpx 8rpx rgba(7, 193, 96, 0.2);
+}
+
+.balance-btn[disabled], .wechat-btn[disabled] {
+  opacity: 0.6 !important;
+  box-shadow: none !important;
+}
+
+.balance-btn[disabled] {
+  background-color: #1989fa !important;
+}
+
+.wechat-btn[disabled] {
+  background-color: #07c160 !important;
+}
+
+.total-label {
+  font-size: 14px;
+  color: #333;
+}
+
+.total-price {
+  font-size: 20px;
+  color: #ee0a24;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+/* 隐藏默认的提交按钮 */
+.van-submit-bar__button {
+  display: none !important;
+}
+
+.custom-bar {
+  padding: 8px 0 !important;
+}
+
+.custom-price {
+  color: #ee0a24 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  padding-left: 16px !important;
+}
+
+.discount-value {
+  color: #ee0a24;
+} 

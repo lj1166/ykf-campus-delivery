@@ -1,0 +1,141 @@
+<view class="container">
+  <!-- 轮播图区域 -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular interval="3000" duration="500" indicator-active-color="#07c160">
+    <swiper-item wx:for="{{banners}}" wx:key="_id">
+      <image 
+        src="{{item.imageUrl}}" 
+        class="banner-image" 
+        mode="aspectFill" 
+        data-url="{{item.linkUrl}}" 
+        data-index="{{index}}"
+        bindtap="handleBannerClick"
+        binderror="handleImageError"
+        lazy-load></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 公告区域 - 使用van-cell -->
+  <view class="notice-section">
+    <van-cell 
+      title="{{currentNotice}}" 
+      border="{{false}}" 
+      custom-class="notice-cell"
+      title-class="notice-text"
+    >
+      <van-icon 
+        slot="icon" 
+        name="volume-o" 
+        color="#f44" 
+        size="18px" 
+        custom-style="margin-right: 10px;"
+      />
+    </van-cell>
+  </view>
+
+  <!-- 功能入口区域 -->
+  <view class="entry-container">
+    <view class="entry-title">
+      <text>便捷服务</text>
+    </view>
+    <view class="entry-grid">
+      <view class="entry-item" bindtap="navigateTo" data-url="/pages/categories/categories" data-type="self">
+        <view class="entry-icon-wrapper self-pickup">
+          <van-icon name="shop" size="28px" color="#ffffff" />
+        </view>
+        <text class="entry-text">下单自提</text>
+      </view>
+      <view class="entry-item" bindtap="navigateTo" data-url="/pages/categories/categories" data-type="delivery">
+        <view class="entry-icon-wrapper delivery">
+          <van-icon name="logistics" size="28px" color="#ffffff" />
+        </view>
+        <text class="entry-text">外卖配送</text>
+      </view>
+      <view class="entry-item" bindtap="navigateTo" data-url="/me/recharge/recharge">
+        <view class="entry-icon-wrapper member">
+          <van-icon name="card" size="28px" color="#ffffff" />
+        </view>
+        <text class="entry-text">会员储值</text>
+      </view>
+      <view class="entry-item" bindtap="navigateTo" data-url="/me/points/points">
+        <view class="entry-icon-wrapper points">
+          <van-icon name="gift-o" size="28px" color="#ffffff" />
+        </view>
+        <text class="entry-text">积分商城</text>
+      </view>
+      <view class="entry-item" bindtap="navigateTo" data-url="/me/invite/invite">
+        <view class="entry-icon-wrapper invite">
+          <van-icon name="friends-o" size="28px" color="#ffffff" />
+        </view>
+        <text class="entry-text">邀请有礼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券区域 -->
+  <view class="coupon-section">
+    <view class="section-title">
+      <text>优惠专区</text>
+      <text class="more-link">更多 ></text>
+    </view>
+    <view class="coupon-scroll-container">
+      <scroll-view scroll-x class="coupon-scroll" wx:if="{{!isLoadingCoupons && coupons.length > 0}}">
+        <view 
+          class="coupon-item {{item.isReceived ? 'received' : ''}} {{item.isExhausted ? 'exhausted' : ''}}" 
+          wx:for="{{coupons}}" 
+          wx:key="id" 
+          bindtap="getCoupon" 
+          data-id="{{item.id}}"
+          data-index="{{index}}"
+          style="background: {{item.color}}"
+        >
+          <view class="coupon-left">
+            <view class="coupon-top">
+              <view class="coupon-value">
+                <text class="coupon-unit">¥</text>
+                <text class="coupon-amount">{{item.amount}}</text>
+              </view>
+              <text class="coupon-name">{{item.name}}</text>
+            </view>
+            <view class="coupon-bottom">
+              <text class="coupon-condition">{{item.condition}}</text>
+              <text class="coupon-date">{{item.validDate}}</text>
+              <text class="coupon-remaining" wx:if="{{!item.isReceived && !item.isExhausted}}">剩余 {{item.remainingQuantity}} 张</text>
+            </view>
+          </view>
+          <view class="coupon-right">
+            <view class="coupon-btn {{item.isReceived ? 'received' : ''}} {{item.isExhausted ? 'exhausted' : ''}}">
+              <block wx:if="{{item.isReceived}}">已领取</block>
+              <block wx:elif="{{item.isExhausted}}">已领完</block>
+              <block wx:else>立即领取</block>
+            </view>
+          </view>
+          <view class="coupon-status" wx:if="{{item.isReceived || item.isExhausted}}">
+            <van-icon 
+              name="{{item.isReceived ? 'success' : 'close'}}" 
+              color="#fff" 
+              size="40rpx"
+              custom-class="status-icon"
+            />
+          </view>
+        </view>
+      </scroll-view>
+      <view class="coupon-loading" wx:elif="{{isLoadingCoupons}}">
+        <van-loading size="24px" color="#1989fa">加载中...</van-loading>
+      </view>
+      <view class="coupon-empty" wx:else>
+        <van-empty description="暂无可用优惠券" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加限时活动区域 -->
+  <view class="activity-section">
+    <view class="section-title">
+      <text>限时活动</text>
+    </view>
+    <view class="activity-banner">
+      <image src="{{activityBanner}}" mode="widthFix" class="activity-image" wx:if="{{activityBanner}}"></image>
+      <van-empty description="暂无活动" wx:else />
+    </view>
+  </view>
+</view>

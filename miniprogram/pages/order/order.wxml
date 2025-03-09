@@ -1,0 +1,102 @@
+<view class="container">
+  <van-tabs 
+    active="{{ activeTab }}" 
+    bind:change="onTabChange" 
+    sticky
+    swipeable
+    animated="{{ false }}"
+    nav-class="order-tabs"
+    tab-class="order-tab"
+    tab-active-class="order-tab-active">
+    <van-tab wx:for="{{ tabs }}" wx:for-item="tab" wx:for-index="index" wx:key="index" title="{{ tab }}">
+      <scroll-view scroll-y class="order-scroll">
+        <view class="order-list">
+          <view class="loading" wx:if="{{ loading }}">
+            <van-loading color="#ee0a24" size="24px" vertical>加载中...</van-loading>
+          </view>
+          
+          <view class="empty-tip" wx:if="{{ !loading && orders.length === 0 }}">
+            <van-icon name="orders-o" size="48rpx" color="#969799" />
+            <view>暂无订单</view>
+          </view>
+
+          <view wx:for="{{ orders }}" wx:for-index="orderIndex" wx:key="orderIndex" class="order-item">
+            <view class="order-header">
+              <text class="order-id">订单号：{{ item.order_id }}</text>
+              <text class="order-status {{ item.status === '待支付' ? 'pending' : item.status === true ? 'delivering' : 'completed' }}">
+                {{ activeTab === 0 ? '待支付' : activeTab === 1 ? '待配送' : activeTab === 2 ? '配送中' : '已完成' }}
+              </text>
+            </view>
+
+            <view class="order-content">
+              <view class="goods-list">
+                <view wx:for="{{ item.items }}" wx:for-item="good" wx:for-index="goodIndex" wx:key="index" class="goods-item">
+                  <view class="goods-info">
+                    <view class="goods-name">{{ good.name }}</view>
+                    <view class="goods-specs">
+                      <text wx:for="{{ good.selectedSpecs }}" wx:for-item="spec" wx:for-index="specIndex" wx:key="index" class="spec-text">{{ spec }}</text>
+                    </view>
+                  </view>
+                  <view class="goods-price">
+                    ¥{{ good.price }}
+                    <text class="goods-quantity">x{{ good.quantity || 1 }}</text>
+                  </view>
+                </view>
+              </view>
+
+              <view class="order-info">
+                <view class="info-item">
+                  <text class="label">配送方式：</text>
+                  <text>{{ item.deliveryMethod }}</text>
+                </view>
+                <view class="info-item">
+                  <text class="label">配送地址：</text>
+                  <text>{{ item.address.building }}栋{{ item.address.room }}</text>
+                </view>
+                <view class="info-item">
+                  <text class="label">配送时间：</text>
+                  <text>{{ item.deliveryTimeStr }}</text>
+                </view>
+                <block wx:if="{{ activeTab >= 2 }}">
+                  <view class="info-item" wx:if="{{ item.startDeliveryTimeStr }}">
+                    <text class="label">开始配送：</text>
+                    <text>{{ item.startDeliveryTimeStr }}</text>
+                  </view>
+                  <view class="info-item" wx:if="{{ item.completeTimeStr }}">
+                    <text class="label">完成时间：</text>
+                    <text>{{ item.completeTimeStr }}</text>
+                  </view>
+                </block>
+                <view class="info-item" wx:if="{{ item.remark }}">
+                  <text class="label">备注：</text>
+                  <text>{{ item.remark }}</text>
+                </view>
+              </view>
+
+              <view class="order-amount">
+                <view class="discount" wx:if="{{ item.discount }}">
+                  优惠金额：-¥{{ item.discount }}
+                </view>
+                <view class="total">
+                  实付金额：<text class="price">¥{{ item.totalAmount }}</text>
+                </view>
+              </view>
+
+              <view class="order-actions" wx:if="{{ activeTab === 0 }}">
+                <van-button size="small" plain type="danger" bind:tap="cancelOrder" data-id="{{ item._id }}">取消订单</van-button>
+                <van-button size="small" type="danger" bind:tap="goToPay" data-id="{{ item._id }}">立即支付</van-button>
+              </view>
+            </view>
+          </view>
+
+          <view class="load-more" wx:if="{{ !loading && hasMore }}">
+            <van-loading size="16px">加载更多...</van-loading>
+          </view>
+          <view class="load-more" wx:if="{{ !loading && !hasMore && orders.length > 0 }}">
+            没有更多订单了
+          </view>
+        </view>
+      </scroll-view>
+    </van-tab>
+  </van-tabs>
+</view>

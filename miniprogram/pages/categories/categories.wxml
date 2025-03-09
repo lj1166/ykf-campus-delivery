@@ -1,0 +1,190 @@
+<!--pages/categories/categories.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-wrapper" bindtap="navigateToSearch">
+    <van-search
+      value="{{ searchValue }}"
+      placeholder="请输入搜索关键词"
+      bind:change="onSearchChange"
+      bind:search="onSearch"
+      disabled="{{true}}"
+    />
+  </view>
+
+  <view class="content">
+    <!-- 左侧分类栏 -->
+    <view class="sidebar">
+      <view 
+        wx:for="{{ categories }}" 
+        wx:key="uniqueKey"
+        class="sidebar-item {{ currentCategory._id === item._id ? 'active' : '' }}"
+        bind:tap="onCategoryClick"
+        data-category="{{ item }}"
+      >
+        {{ item.category_name }}
+      </view>
+    </view>
+
+    <!-- 右侧商品列表 -->
+    <scroll-view 
+      class="goods-list"
+      scroll-y
+      bindscrolltolower="onLoadMore"
+    >
+      <view class="goods-item" wx:for="{{ goodsList }}" wx:key="uniqueKey">
+        <image 
+          class="goods-image" 
+          src="{{ item.cachedImage || item.image }}" 
+          mode="aspectFill" 
+          style="width: 210rpx; display: block; box-sizing: content-box" 
+          lazy-load="true"
+          binderror="onImageError" 
+          data-index="{{index}}"
+          bindtap="onGoodsImageClick"
+          webp="true"
+          show-menu-by-longpress="false"
+        ></image>
+        <view class="goods-info">
+          <view class="goods-name">{{ item.name }}</view>
+          <view class="goods-description">{{ item.description }}</view>
+          <view class="goods-bottom">
+            <view class="goods-price">¥{{ item.price }}</view>
+            <van-button 
+              custom-class="select-btn" 
+              size="small" 
+              round 
+              type="primary" 
+              bind:tap="onSelectGoods"
+              data-index="{{index}}"
+            >选择</van-button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 加载状态 -->
+      <view class="loading-status" wx:if="{{ loadingMore }}">
+        <van-loading size="24px">加载中...</van-loading>
+      </view>
+      <view class="loading-status" wx:if="{{ noMoreData }}">
+        没有更多数据了
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 在最后添加规格选择弹窗和购物车组件 -->
+  <van-popup
+    show="{{ showSkuPopup }}"
+    position="bottom"
+    round
+    custom-style="max-height: 80%"
+    bind:close="onCloseSkuPopup"
+  >
+    <view class="sku-popup">
+      <view class="sku-header">
+        <image class="sku-image" src="{{ currentGoods.cachedImage || currentGoods.image }}" mode="aspectFill"/>
+        <view class="sku-info">
+          <view class="sku-name">{{ currentGoods.name }}</view>
+          <view class="sku-price">
+            <text>总价：</text>
+            <text>¥{{ selectedPrice }}</text>
+          </view>
+        </view>
+        <van-icon name="cross" class="close-icon" bind:tap="onCloseSkuPopup" />
+      </view>
+      
+      <view class="specs-container">
+        <view class="spec-type" 
+          wx:for="{{currentGoods.specs}}" 
+          wx:key="index"
+          wx:for-index="typeIndex"
+        >
+          <view class="spec-title">{{item.type}}</view>
+          <view class="spec-values">
+            <view 
+              class="spec-value {{selectedSpecs[typeIndex+'-'+valueIndex] ? 'selected' : ''}}"
+              wx:for="{{item.values}}" 
+              wx:for-item="valueItem"
+              wx:for-index="valueIndex"
+              wx:key="valueIndex"
+              data-type-index="{{typeIndex}}"
+              data-value-index="{{valueIndex}}"
+              bindtap="onSelectSpec"
+            >
+              {{valueItem.value}}
+              <text wx:if="{{valueItem.price}}">+¥{{valueItem.price}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="price-section">
+          <view class="selected-price">总价：¥{{selectedPrice}}</view>
+        </view>
+      </view>
+      
+      <view class="sku-footer">
+        <van-button type="primary" block round bind:tap="onAddToCart">加入购物车</van-button>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 购物车组件 -->
+  <van-popup
+    show="{{ showCart }}"
+    position="bottom"
+    round
+    custom-style="max-height: 80%"
+    bind:close="onCloseCart"
+  >
+    <view class="cart-popup">
+      <view class="cart-header">
+        <view class="cart-title">购物车</view>
+        <view class="cart-clear" bindtap="clearCart">
+          <van-icon name="delete" />
+          <text>清空</text>
+        </view>
+      </view>
+      
+      <scroll-view scroll-y class="cart-content">
+        <van-swipe-cell 
+          wx:for="{{ cartList }}" 
+          wx:key="id" 
+          right-width="{{ 65 }}"
+        >
+          <view class="cart-item">
+            <image class="cart-item-image" src="{{ item.image }}" mode="aspectFill"/>
+            <view class="cart-item-info">
+              <view class="cart-item-name">{{ item.name }}</view>
+              <view class="cart-item-specs">
+                <view 
+                  wx:for="{{ item.selectedSpecs }}" 
+                  wx:for-item="spec"
+                  wx:key="index"
+                  class="spec-item {{spec.indexOf(':') > -1 ? 'spec-type-text' : 'spec-value-text'}}"
+                >{{ spec }}</view>
+              </view>
+              <view class="cart-item-bottom">
+                <view class="cart-item-price">¥{{ item.totalPrice }}</view>
+                <view class="cart-item-quantity">x{{ item.quantity }}</view>
+              </view>
+            </view>
+          </view>
+          <view slot="right" class="delete-btn" bindtap="onDeleteCartItem" data-id="{{item.id}}">删除</view>
+        </van-swipe-cell>
+      </scroll-view>
+    </view>
+  </van-popup>
+
+  <!-- 底部购物车栏 -->
+  <view class="cart-bar" wx:if="{{ cartList.length > 0 }}">
+    <view class="cart-left" bind:tap="showCart">
+      <view class="cart-icon-wrapper">
+        <image src="../../images/categories_icons/MdiCart.png" class="cart-icon" />
+        <view class="cart-count" wx:if="{{ totalCount > 0 }}">{{ totalCount }}</view>
+      </view>
+      <view class="cart-total">¥{{ totalPrice }}</view>
+    </view>
+    <view class="cart-right">
+      <van-button type="primary" round bind:tap="onCheckout">去结算</van-button>
+    </view>
+  </view>
+</view>
