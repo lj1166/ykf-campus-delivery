@@ -1,0 +1,436 @@
+<view class="orders-container">
+  <!-- 固定在顶部的区域 -->
+  <view class="fixed-header">
+    <!-- 下拉刷新动画 -->
+    <view class="custom-refresh {{isPullDownRefreshing ? 'refreshing' : ''}}">
+      <view class="refresh-container">
+        <view class="refresh-dot"></view>
+        <view class="refresh-dot"></view>
+        <view class="refresh-dot"></view>
+      </view>
+    </view>
+    
+    <!-- 标签栏 -->
+    <van-tabs active="{{ activeTab }}" bind:change="onTabChange" sticky>
+      <!-- 待配送标签页 -->
+      <van-tab title="待配送" name="pending">
+        <!-- 筛选按钮组 -->
+        <view class="filter-bar" wx:if="{{activeTab === 'pending'}}">
+          <scroll-view scroll-x class="filter-group" enable-flex>
+            <van-button 
+              size="small" 
+              type="default" 
+              bind:tap="showStartTimePicker"
+              class="filter-btn"
+            >{{startTimeText}}</van-button>
+            <text class="filter-separator">至</text>
+            <van-button 
+              size="small" 
+              type="default" 
+              bind:tap="showEndTimePicker"
+              class="filter-btn"
+            >{{endTimeText}}</van-button>
+            <van-button 
+              size="small" 
+              type="default" 
+              bind:tap="showMethodPicker"
+              class="filter-btn"
+            >{{methodFilter || '配送方式'}}</van-button>
+            <van-button 
+              size="small" 
+              type="default" 
+              bind:tap="showAddressSort"
+              class="filter-btn"
+            >{{addressSort || '地址排序'}}</van-button>
+          </scroll-view>
+        </view>
+      </van-tab>
+      
+      <!-- 配送中标签页 -->
+      <van-tab title="配送中" name="delivering">
+      </van-tab>
+      
+      <!-- 已完成标签页 -->
+      <van-tab title="已完成" name="completed">
+        <!-- 已完成订单的筛选按钮组 -->
+        <view class="filter-bar" wx:if="{{activeTab === 'completed'}}">
+          <scroll-view scroll-x class="filter-group" enable-flex>
+            <van-button 
+              size="small" 
+              type="default" 
+              bind:tap="showCompletedStartTimePicker"
+              class="filter-btn"
+            >{{completedStartTimeText}}</van-button>
+            <text class="filter-separator">至</text>
+            <van-button 
+              size="small" 
+              type="default" 
+              bind:tap="showCompletedEndTimePicker"
+              class="filter-btn"
+            >{{completedEndTimeText}}</van-button>
+          </scroll-view>
+        </view>
+      </van-tab>
+    </van-tabs>
+
+    <!-- 标题行 -->
+    <view class="order-header" wx:if="{{activeTab === 'pending'}}">
+      <view class="header-line">
+        <text class="order-nickname">下单人</text>
+        <text class="order-address">地址</text>
+        <text class="order-time">时间</text>
+        <text class="order-qunhao">群号</text>
+        <text class="order-method">方式</text>
+        <text class="order-action">操作</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 滚动内容区域 -->
+  <view class="scrollable-content">
+    <!-- 待配送内容 -->
+    <view class="tab-content" wx:if="{{activeTab === 'pending'}}">
+      <view class="content-area">
+        <!-- 订单列表 -->
+        <block wx:if="{{!loading && pendingOrders.length > 0}}">
+          <view class="order-list">
+            <!-- 订单列表项 -->
+            <view class="order-item" wx:for="{{pendingOrders}}" wx:key="_id">
+              <van-cell border="{{ false }}" clickable bind:click="showOrderDetail" data-order="{{item}}">
+                <view slot="title" class="order-line">
+                  <text class="order-nickname">{{item.nickname}}</text>
+                  <text class="order-address">{{item.address.building}}-{{item.address.room}}</text>
+                  <text class="order-time">{{item.timeShort}}</text>
+                  <van-tag wx:if="{{item.dateTag}}" type="danger" size="mini" custom-class="time-tag">{{item.dateTag}}</van-tag>
+                  <text class="order-qunhao">{{item.qunhao}}</text>
+                  <text class="order-method">{{item.deliveryMethod}}</text>
+                  <view class="order-action">
+                    <van-button 
+                      size="mini" 
+                      type="{{item.status ? 'info' : 'primary'}}" 
+                      catch:tap="startDelivery" 
+                      data-id="{{item._id}}"
+                      disabled="{{item.status}}"
+                      custom-class="{{item.status ? 'delivering-btn' : ''}}"
+                    >{{item.status ? '配送中' : '开始'}}</van-button>
+                  </view>
+                </view>
+              </van-cell>
+            </view>
+          </view>
+        </block>
+        <!-- 空状态 -->
+        <van-empty wx:else class="empty-state" description="暂无待配送订单" />
+      </view>
+    </view>
+
+    <!-- 配送中内容 -->
+    <view class="tab-content" wx:if="{{activeTab === 'delivering'}}">
+      <view class="content-area">
+        <!-- 订单列表 -->
+        <block wx:if="{{!loading && deliveringOrders.length > 0}}">
+          <view class="order-list">
+            <!-- 订单列表项 -->
+            <view class="order-item" wx:for="{{deliveringOrders}}" wx:key="_id">
+              <van-cell border="{{ false }}" clickable bind:click="showOrderDetail" data-order="{{item}}">
+                <view slot="title" class="order-line">
+                  <text class="order-nickname">{{item.nickname}}</text>
+                  <text class="order-address">{{item.address.building}}-{{item.address.room}}</text>
+                  <text class="order-time">{{item.timeShort}}</text>
+                  <van-tag wx:if="{{item.dateTag}}" type="danger" size="mini" custom-class="time-tag">{{item.dateTag}}</van-tag>
+                  <text class="order-qunhao">{{item.qunhao}}</text>
+                  <text class="order-method">{{item.deliveryMethod}}</text>
+                  <view class="order-action">
+                    <van-button 
+                      size="mini" 
+                      type="{{item.status === 'completed' ? 'default' : 'warning'}}" 
+                      catch:tap="completeOrder" 
+                      data-id="{{item._id}}"
+                      disabled="{{item.status === 'completed'}}"
+                      custom-class="{{item.status === 'completed' ? 'completed-btn' : 'complete-btn'}}"
+                    >{{item.status === 'completed' ? '已完成' : '完成'}}</van-button>
+                  </view>
+                </view>
+              </van-cell>
+            </view>
+          </view>
+        </block>
+        <!-- 空状态 -->
+        <van-empty wx:else class="empty-state" description="暂无配送中订单" />
+      </view>
+    </view>
+
+    <!-- 已完成内容 -->
+    <view class="tab-content" wx:if="{{activeTab === 'completed'}}">
+      <view class="content-area">
+        <!-- 订单列表 -->
+        <block wx:if="{{!loading && completedOrders.length > 0}}">
+          <view class="order-list">
+            <!-- 已完成订单列表项 -->
+            <view class="order-item" wx:for="{{completedOrders}}" wx:key="_id">
+              <van-cell border="{{ false }}" clickable bind:click="showOrderDetail" data-order="{{item}}">
+                <view slot="title" class="order-line">
+                  <text class="order-nickname">{{item.nickname}}</text>
+                  <text class="order-address">{{item.address.building}}-{{item.address.room}}</text>
+                  <text class="order-time">{{item.timeShort}}</text>
+                  <van-tag wx:if="{{item.dateTag}}" type="danger" size="mini" custom-class="time-tag">{{item.dateTag}}</van-tag>
+                  <text class="order-qunhao">{{item.qunhao}}</text>
+                  <text class="order-method">{{item.deliveryMethod}}</text>
+                  <view class="order-action">
+                    <van-tag type="success">已完成</van-tag>
+                  </view>
+                </view>
+              </van-cell>
+            </view>
+          </view>
+        </block>
+        <!-- 空状态 -->
+        <van-empty wx:else class="empty-state" description="暂无已完成订单" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单详情弹窗 -->
+  <van-popup
+    show="{{ showDetailPopup }}"
+    round
+    position="center"
+    custom-style="width: 90%; max-height: 80%;"
+    bind:close="closeDetailPopup"
+  >
+    <view class="detail-popup" wx:if="{{ currentOrder }}">
+      <view class="detail-header">
+        <text class="detail-title">订单详情</text>
+        <block wx:if="{{activeTab === 'completed' || currentOrder.status === 'completed'}}">
+          <van-tag type="success" custom-class="status-tag">已完成</van-tag>
+        </block>
+        <block wx:elif="{{currentOrder.status === true || activeTab === 'delivering'}}">
+          <van-tag type="primary" custom-class="status-tag">配送中</van-tag>
+        </block>
+        <block wx:else>
+          <van-tag type="warning" custom-class="status-tag">待配送</van-tag>
+        </block>
+      </view>
+      
+      <view class="detail-content">
+        <view class="detail-section">
+          <view class="section-title">基本信息</view>
+          <view class="detail-item">
+            <text class="detail-label">订单号:</text>
+            <text class="detail-value">{{ currentOrder.order_id }}</text>
+          </view>
+          <view class="detail-item time-item">
+            <text class="detail-label">下单时间:</text>
+            <text class="detail-value">{{ currentOrder.createTimeFormatted }}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">配送方式:</text>
+            <text class="detail-value">{{ currentOrder.deliveryMethod }}</text>
+          </view>
+          <view class="detail-item time-item">
+            <text class="detail-label">配送时间:</text>
+            <text class="detail-value">{{ currentOrder.deliveryTimeFormatted }}</text>
+            <van-tag wx:if="{{ currentOrder.dateTag }}" type="danger" custom-class="date-tag">{{ currentOrder.dateTag }}</van-tag>
+          </view>
+          <view class="detail-item amount-item">
+            <text class="detail-label">订单金额:</text>
+            <text class="detail-value">¥{{ currentOrder.totalAmount }}</text>
+          </view>
+          <view class="detail-item" wx:if="{{activeTab === 'completed'}}">
+            <text class="detail-label">完成时间:</text>
+            <text class="detail-value completion-time">{{ currentOrder.updateTimeFormatted }}</text>
+          </view>
+        </view>
+        
+        <view class="detail-section">
+          <view class="section-title">收货信息</view>
+          <view class="detail-item">
+            <text class="detail-label">收货人:</text>
+            <text class="detail-value">{{ currentOrder.nickname }}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">地址:</text>
+            <text class="detail-value">{{ currentOrder.address.building }}栋 {{ currentOrder.address.room }}号</text>
+          </view>
+          <view class="detail-item" wx:if="{{ currentOrder.qunhao }}">
+            <text class="detail-label">群号:</text>
+            <text class="detail-value">{{ currentOrder.qunhao }}</text>
+          </view>
+        </view>
+        
+        <view class="detail-section">
+          <view class="section-title">商品信息</view>
+          <view class="goods-list">
+            <view class="goods-item" wx:for="{{ currentOrder.items }}" wx:key="index">
+              <view class="goods-name">{{ item.name }}</view>
+              <view class="goods-specs">
+                <view wx:for="{{ item.selectedSpecs }}" wx:for-item="spec" wx:key="index" class="spec-item">
+                  {{ spec }}
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <view class="detail-section" wx:if="{{ currentOrder.remark }}">
+          <view class="section-title">备注</view>
+          <view class="remark-content">{{ currentOrder.remark }}</view>
+        </view>
+      </view>
+      
+      <view class="detail-footer">
+        <!-- 待配送标签页下的按钮 -->
+        <block wx:if="{{activeTab === 'pending'}}">
+          <van-button 
+            type="primary" 
+            size="small" 
+            custom-class="action-btn"
+            bind:click="startDeliveryFromDetail"
+            style="margin-right: 16px;"
+          >开始配送</van-button>
+        </block>
+        
+        <!-- 配送中标签页下的按钮 -->
+        <block wx:if="{{activeTab === 'delivering'}}">
+          <van-button 
+            type="success" 
+            size="small" 
+            custom-class="action-btn"
+            bind:click="completeOrderFromDetail"
+            style="margin-right: 16px;"
+          >完成订单</van-button>
+        </block>
+        
+        <!-- 关闭按钮始终显示 -->
+        <van-button 
+          type="default" 
+          size="small" 
+          custom-class="close-btn"
+          bind:click="closeDetailPopup"
+        >关闭</van-button>
+      </view>
+    </view>
+  </van-popup>
+  
+   <!-- 时间选择器弹出层 -->
+  <van-popup
+    show="{{ showTimePicker }}"
+    position="bottom"
+    bind:close="onTimePickerClose"
+  >
+    <van-datetime-picker
+      type="datetime"
+      value="{{ currentDate }}"
+      min-date="{{ minDate }}"
+      max-date="{{ maxDate }}"
+      bind:confirm="onTimePickerConfirm"
+      bind:cancel="onTimePickerClose"
+      formatter="{{ formatter }}"
+    />
+  </van-popup>
+  
+  <!-- 开始时间选择器 -->
+  <van-popup
+    show="{{ showStartTimePicker }}"
+    position="bottom"
+    bind:close="onStartTimePickerClose"
+  >
+    <van-datetime-picker
+      type="datetime"
+      value="{{ startDate }}"
+      min-date="{{ minDate }}"
+      max-date="{{ maxDate }}"
+      formatter="{{ formatter }}"
+      bind:confirm="onStartTimePickerConfirm"
+      bind:cancel="onStartTimePickerClose"
+      title="选择开始时间"
+    />
+  </van-popup>
+  
+  <!-- 结束时间选择器 -->
+  <van-popup
+    show="{{ showEndTimePicker }}"
+    position="bottom"
+    bind:close="onEndTimePickerClose"
+  >
+    <van-datetime-picker
+      type="datetime"
+      value="{{ endDate }}"
+      min-date="{{ startDate }}"
+      max-date="{{ maxDate }}"
+      formatter="{{ formatter }}"
+      bind:confirm="onEndTimePickerConfirm"
+      bind:cancel="onEndTimePickerClose"
+      title="选择结束时间"
+    />
+  </van-popup>
+  
+  <!-- 配送方式选择器 -->
+  <van-popup
+    show="{{ showMethodPicker }}"
+    position="bottom"
+    bind:close="onMethodPickerClose"
+  >
+    <van-picker
+      show-toolbar
+      columns="{{ methodColumns }}"
+      bind:confirm="onMethodPickerConfirm"
+      bind:cancel="onMethodPickerClose"
+      title="选择配送方式"
+    />
+  </van-popup>
+  
+  <!-- 地址排序选择器 -->
+  <van-popup
+    show="{{ showAddressSort }}"
+    position="bottom"
+    bind:close="onAddressSortClose"
+  >
+    <van-picker
+      show-toolbar
+      columns="{{ sortColumns }}"
+      bind:confirm="onAddressSortConfirm"
+      bind:cancel="onAddressSortClose"
+      title="选择排序方式"
+    />
+  </van-popup>
+  
+  <!-- 已完成订单开始时间选择器 -->
+  <van-popup
+    show="{{ showCompletedStartTimePicker }}"
+    position="bottom"
+    bind:close="onCompletedStartTimePickerClose"
+  >
+    <van-datetime-picker
+      type="datetime"
+      value="{{ completedStartDate }}"
+      min-date="{{ completedMinDate }}"
+      max-date="{{ completedMaxDate }}"
+      formatter="{{ formatter }}"
+      bind:confirm="onCompletedStartTimePickerConfirm"
+      bind:cancel="onCompletedStartTimePickerClose"
+      title="选择开始时间"
+    />
+  </van-popup>
+  
+  <!-- 已完成订单结束时间选择器 -->
+  <van-popup
+    show="{{ showCompletedEndTimePicker }}"
+    position="bottom"
+    bind:close="onCompletedEndTimePickerClose"
+  >
+    <van-datetime-picker
+      type="datetime"
+      value="{{ completedEndDate }}"
+      min-date="{{ completedStartDate }}"
+      max-date="{{ completedMaxDate }}"
+      formatter="{{ formatter }}"
+      bind:confirm="onCompletedEndTimePickerConfirm"
+      bind:cancel="onCompletedEndTimePickerClose"
+      title="选择结束时间"
+    />
+  </van-popup>
+  
+  <van-loading wx:if="{{loading}}" class="loading" />
+  <van-dialog id="van-dialog" />
+</view>

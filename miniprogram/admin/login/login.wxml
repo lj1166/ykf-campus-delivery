@@ -1,0 +1,26 @@
+<view class="login-container">
+  <view class="login-box">
+    <view class="login-title">商家登录</view>
+    <van-cell-group>
+      <van-field
+        model:value="{{ username }}"
+        label="账号"
+        placeholder="请输入账号"
+        border="{{ false }}"
+        left-icon="user-o"
+      />
+      <van-field
+        model:value="{{ password }}"
+        type="{{ showPassword ? 'text' : 'password' }}"
+        label="密码"
+        placeholder="请输入密码"
+        border="{{ false }}"
+        right-icon="{{ showPassword ? 'eye-o' : 'closed-eye' }}"
+        bind:click-icon="togglePasswordVisibility"
+      />
+    </van-cell-group>
+    <view class="btn-container">
+      <van-button type="info" block round bind:tap="handleLogin">登录</van-button>
+    </view>
+  </view>
+</view>

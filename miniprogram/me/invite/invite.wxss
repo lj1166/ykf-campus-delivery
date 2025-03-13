@@ -1,0 +1,104 @@
+.container {
+  padding: 20rpx;
+  background-color: #f7f8fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.card-shadow {
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05) !important;
+  border-radius: 12rpx !important;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 32rpx !important;
+  font-weight: bold !important;
+}
+
+/* 兑换区域样式 */
+.exchange-section {
+  margin-bottom: 30rpx;
+}
+
+.exchange-content {
+  padding: 20rpx;
+}
+
+.exchange-tips {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: #999;
+  font-size: 24rpx;
+  margin-top: 16rpx;
+  padding: 0 16rpx;
+}
+
+/* 邀请码区域样式 */
+.invite-content {
+  padding: 30rpx 20rpx;
+}
+
+.code-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8f8f8;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 30rpx;
+}
+
+.code-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  font-family: monospace;
+  letter-spacing: 2rpx;
+}
+
+.copy-btn {
+  margin-left: 20rpx !important;
+}
+
+.invite-stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 30rpx 0;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #eee;
+  border-bottom: 1rpx solid #eee;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #07c160;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.get-code-btn {
+  margin: 20rpx 0 !important;
+}
+
+.invite-tips {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: #666;
+  font-size: 24rpx;
+  margin-top: 20rpx;
+  justify-content: center;
+}

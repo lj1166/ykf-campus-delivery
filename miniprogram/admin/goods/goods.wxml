@@ -1,0 +1,95 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-wrapper">
+    <van-search
+      value="{{ searchValue }}"
+      placeholder="请输入商品名称搜索"
+      bind:focus="onSearchFocus"
+      bind:tap="onSearchFocus"
+      disabled
+    />
+  </view>
+
+  <view class="content">
+    <!-- 左侧分类栏 -->
+    <view class="sidebar">
+      <view 
+        wx:for="{{ categories }}" 
+        wx:key="_id"
+        class="sidebar-item {{ currentCategory._id === item._id ? 'active' : '' }}"
+        bind:tap="onCategoryClick"
+        data-category="{{ item }}"
+      >
+        {{ item.category_name }}
+      </view>
+    </view>
+
+    <!-- 右侧商品列表 -->
+    <view class="goods-list">
+      <view wx:if="{{goodsList.length === 0}}" class="empty-state">
+        暂无商品数据
+      </view>
+      
+      <view 
+        wx:for="{{goodsList}}" 
+        wx:key="_id"
+        class="goods-item"
+        data-index="{{index}}"
+      >
+        <view class="goods-item-observer" data-index="{{index}}">
+          <!-- 使用默认图片作为占位符，等待真实图片加载 -->
+          <image 
+            class="goods-image" 
+            src="{{item.cachedImage || item.image || '../../images/placeholder.png'}}"
+            mode="aspectFill"
+          />
+        </view>
+        <view class="goods-info">
+          <view class="goods-name">{{ item.name }}</view>
+          <view class="goods-description">{{ item.description }}</view>
+          <view class="goods-bottom">
+            <view class="goods-price">¥{{ item.price }}</view>
+          </view>
+        </view>
+        <view class="action-buttons">
+          <van-button 
+            custom-class="edit-btn" 
+            size="small" 
+            type="primary"
+            bind:tap="handleEdit"
+            data-goods="{{item}}"
+          >编辑</van-button>
+          <van-button 
+            custom-class="status-btn" 
+            size="small" 
+            type="warning"
+            bind:tap="handleStatusChange"
+            data-id="{{item._id}}"
+            data-status="{{item.status}}"
+          >{{item.status === 1 ? '下架' : '上架'}}</van-button>
+          <van-button 
+            custom-class="delete-btn" 
+            size="small" 
+            type="danger"
+            bind:tap="handleDelete"
+            data-id="{{item._id}}"
+            data-image="{{item.image}}"
+          >删除</van-button>
+        </view>
+      </view>
+
+      <!-- 加载状态 -->
+      <view class="loading-status" wx:if="{{ loadingMore }}">
+        <van-loading size="24px">加载中...</van-loading>
+      </view>
+      <view class="loading-status" wx:if="{{ noMoreData }}">
+        没有更多数据了
+      </view>
+      
+      <!-- 底部加载更多按钮 -->
+      <view class="load-more" wx:if="{{!noMoreData && goodsList.length > 0}}" bindtap="onLoadMore">
+        <text>加载更多</text>
+      </view>
+    </view>
+  </view>
+</view> 

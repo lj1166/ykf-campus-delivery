@@ -1,0 +1,40 @@
+<van-swipe-cell wx:for="{{categoryList}}" wx:key="_id" right-width="{{ 160 }}" class="swipe-cell" data-id="{{item._id}}">
+  <view class="category-item">
+    <van-cell title="{{item.category_name}}" value="{{item.description}}" />
+  </view>
+  <view slot="right" class="btn-container">
+    <van-button type="primary" bindtap="bindEdit" data-item="{{item}}">编辑</van-button>
+    <van-button type="danger" bindtap="bindDelete" data-id="{{item._id}}">删除</van-button>
+  </view>
+</van-swipe-cell>
+
+<van-dialog
+  id="category-dialog"
+  use-slot
+  title="{{isEdit ? '编辑分类' : '新建分类'}}"
+  show="{{showDialog}}"
+  bind:confirm="bindConfirm"
+  bind:close="bindClose"
+>
+  <van-field
+    model:value="{{ editCategoryName }}"
+    label="分类名称"
+    placeholder="请输入分类名称"
+    required
+  />
+  <van-field
+    model:value="{{ editDescription }}"
+    label="分类描述"
+    placeholder="请输入分类描述"
+  />
+</van-dialog>
+
+<van-button
+  type="primary"
+  class="action-button"
+  round
+  block
+  bindtap="showCreateDialog"
+>
+  添加商品分类
+</van-button>

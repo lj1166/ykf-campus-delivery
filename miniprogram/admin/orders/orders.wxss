@@ -1,0 +1,725 @@
+.orders-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f7f8fa;
+}
+
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: #fff;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.filter-bar {
+  padding: 20rpx;
+  background-color: #fff;
+  border-bottom: 2rpx solid #eee;
+  z-index: 1;
+}
+
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.empty-state {
+  margin-top: 120rpx;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  white-space: nowrap;
+  width: 100%;
+}
+
+/* 隐藏滚动条但保持可以滚动 */
+.filter-group::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-btn {
+  min-width: 140rpx !important;
+  margin-right: 8rpx !important;
+  flex-shrink: 0;
+}
+
+.filter-btn:last-child {
+  margin-right: 0 !important;
+}
+
+.filter-separator {
+  color: #999;
+  padding: 0 4rpx;
+  flex-shrink: 0;
+}
+
+/* 调整按钮内部文字样式 */
+.filter-btn :deep(.van-button__text) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 120rpx;
+  display: inline-block;
+}
+
+/* 确保按钮组容器不换行 */
+.filter-group .van-button {
+  flex-shrink: 0;
+}
+
+/* 标签栏样式 */
+.van-tabs {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.van-tabs__wrap {
+  position: sticky !important;
+  top: 0;
+  z-index: 99;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.van-tabs__nav {
+  width: 100% !important;
+  display: flex !important;
+  background: #fff !important;
+}
+
+.van-tab {
+  flex: 1 !important;
+  color: #666 !important;
+  font-size: 28rpx !important;
+  padding: 0 !important;
+  min-width: auto !important;
+}
+
+.van-tab--active {
+  color: #e74c3c !important;
+  font-weight: bold !important;
+}
+
+.van-tabs__line {
+  background-color: #e74c3c !important;
+  width: 30px !important;
+}
+
+.loading {
+  padding: 20px 0;
+  text-align: center;
+}
+
+.order-item {
+  margin-bottom: 12px;
+}
+
+.order-card {
+  padding: 12px;
+  background-color: #fff;
+  border-radius: 8px;
+}
+
+.order-header {
+  background-color: #f7f7f7;
+  border-bottom: 2rpx solid #eee;
+  margin: 0;
+  padding: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+/* 确保表头与数据行对齐 */
+.header-line .order-nickname,
+.header-line .order-address,
+.header-line .order-time,
+.header-line .order-qunhao,
+.header-line .order-method,
+.header-line .order-action {
+  padding-right: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-id {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.order-time {
+  font-size: 12px;
+  color: #999;
+}
+
+.order-info {
+  margin-bottom: 12px;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.info-label {
+  width: 60px;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: #333;
+  flex: 1;
+}
+
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 详情弹窗样式 */
+.detail-popup {
+  padding: 20px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.detail-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.status-tag {
+  margin-left: 10px;
+}
+
+.detail-content {
+  margin-bottom: 20px;
+}
+
+.detail-section {
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+  padding-left: 8px;
+  border-left: 3px solid #1989fa;
+}
+
+.detail-item {
+  display: flex;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.detail-label {
+  width: 80px;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  color: #333;
+  flex: 1;
+}
+
+.goods-list {
+  background-color: #f8f8f8;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.goods-item {
+  padding: 8px 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.goods-item:last-child {
+  border-bottom: none;
+}
+
+.goods-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #07c160;
+  margin-bottom: 4px;
+}
+
+.goods-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.spec-item {
+  font-size: 12px;
+  color: #666;
+  background-color: #f1f1f1;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.remark-content {
+  color: #1989fa;  /* 使用蓝色字体 */
+  font-size: 14px;
+  padding: 8px 0;
+  word-break: break-all;  /* 长文本自动换行 */
+  line-height: 1.4;
+}
+
+.detail-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16rpx;
+  padding-top: 30rpx;
+  border-top: 1px solid #eee;
+}
+
+/* 操作按钮样式 */
+.action-btn {
+  min-width: 160rpx !important;
+  height: 72rpx !important;
+  border-radius: 36rpx !important;
+  font-size: 28rpx !important;
+  font-weight: 500 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 关闭按钮样式 */
+.close-btn {
+  min-width: 140rpx !important;
+  height: 72rpx !important;
+  border-radius: 36rpx !important;
+  font-size: 28rpx !important;
+  color: #666 !important;
+  background: #f5f5f5 !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 状态标签样式 */
+.status-tag {
+  padding: 8rpx 20rpx !important;
+  border-radius: 24rpx !important;
+  font-size: 24rpx !important;
+  font-weight: 500 !important;
+}
+
+/* 详情弹窗标题样式 */
+.detail-title {
+  font-size: 32rpx !important;
+  font-weight: bold !important;
+  color: #333 !important;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #323233;
+}
+
+.order-list {
+  background-color: #fff;
+  border-radius: 0;
+  overflow: hidden;
+  margin: 0;
+}
+
+.order-amount {
+  font-size: 28rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  text-align: right;
+}
+
+.van-cell__value {
+  flex: none !important;
+}
+
+.van-button {
+  margin-left: 10rpx;
+}
+
+/* 单行订单样式 */
+.order-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 28rpx;
+}
+
+/* 通用单元格样式 */
+.order-nickname, .header-line .order-nickname,
+.order-address, .header-line .order-address,
+.order-time, .header-line .order-time,
+.order-qunhao, .header-line .order-qunhao,
+.order-method, .header-line .order-method {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 单元格宽度设置 */
+.order-nickname, .header-line .order-nickname {
+  width: 16%;
+  padding: 0 4rpx;
+}
+
+.order-address, .header-line .order-address {
+  width: 20%;
+  padding: 0 4rpx;
+}
+
+.order-time, .header-line .order-time {
+  width: 22%;
+  padding: 0 4rpx;
+  color: #e74c3c !important;
+}
+
+.order-qunhao, .header-line .order-qunhao {
+  width: 15%;
+  padding: 0 4rpx;
+}
+
+.order-method, .header-line .order-method {
+  width: 12%;
+  padding: 0 4rpx;
+}
+
+.order-action, .header-line .order-action {
+  width: 15%;
+  padding: 0 4rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 表头文字样式 */
+.header-line .order-nickname,
+.header-line .order-address,
+.header-line .order-time,
+.header-line .order-qunhao,
+.header-line .order-method {
+  font-size: 28rpx !important;
+  font-weight: bold !important;
+  color: #e74c3c !important;
+}
+
+/* 调整单元格内容垂直对齐 */
+.van-cell {
+  padding: 12rpx 20rpx !important;
+  background-color: #fff !important;
+  border-bottom: 1px solid #f5f5f5 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.van-cell__title {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 !important;
+}
+
+/* 调整时间标签位置和大小 */
+.time-tag {
+  margin-left: 2rpx;
+  margin-right: 2rpx;
+  vertical-align: middle;
+  transform: scale(0.75);
+  transform-origin: center center;
+}
+
+/* 调整单元格内字体大小 */
+.order-nickname, .header-line .order-nickname {
+  font-size: 26rpx;
+}
+
+.order-time, .header-line .order-time {
+  font-size: 24rpx;
+}
+
+.order-item:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* 筛选器区域样式 */
+.filter-section {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  margin-bottom: 10rpx;
+}
+
+.van-dropdown-menu {
+  height: 88rpx !important;
+  box-shadow: 0 2rpx 12rpx rgba(100, 101, 102, 0.08);
+}
+
+/* 表头按钮样式 */
+.header-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: 28rpx !important;
+  font-weight: bold !important;
+  color: #e74c3c !important;
+  line-height: 1.4 !important;
+  height: auto !important;
+}
+
+.header-btn::after {
+  display: none;
+}
+
+/* 弹出层样式 */
+.van-popup {
+  border-radius: 8rpx;
+}
+
+.van-datetime-picker,
+.van-picker {
+  width: 100%;
+}
+
+/* 确保弹出层内容不会被遮挡 */
+.van-popup--bottom {
+  max-height: 80vh;
+}
+
+.date-tag {
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* 订单时间文本样式 */
+.order-time, .header-line .order-time {
+  width: 22%;
+  padding: 0 4rpx;
+  color: #e74c3c !important;
+}
+
+/* 详情弹窗中的时间样式 */
+.detail-item .detail-value {
+  color: #333;
+  flex: 1;
+}
+
+.detail-item.time-item .detail-value {
+  color: #e74c3c;
+}
+
+/* 订单金额样式 */
+.detail-item.amount-item .detail-value {
+  color: #e74c3c;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* 美化关闭按钮 */
+.close-btn:active {
+  opacity: 0.8;
+}
+
+/* 可滚动内容区域 */
+.scrollable-content {
+  margin-top: 240rpx; /* 调整顶部边距，为固定区域留出空间 */
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 订单列表样式 */
+.order-list {
+  background-color: #fff;
+}
+
+.order-item {
+  border-bottom: 1rpx solid #eee;
+  transition: background-color 0.3s ease;
+}
+
+.order-item:active {
+  background-color: #f9f9f9;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+/* 确保内容对齐 */
+.order-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 28rpx;
+}
+
+.order-line text {
+  text-align: center;
+  padding: 0 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delivering-btn {
+  background-color: #1296db !important;
+  border-color: #1296db !important;
+  color: #ffffff !important;
+}
+
+/* 下拉刷新动画样式 */
+.refresh-container {
+  width: 100%;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.refresh-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: #1296db;
+  margin: 0 6rpx;
+  animation: refresh-dot 0.6s infinite ease-in-out;
+}
+
+.refresh-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.refresh-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes refresh-dot {
+  0%, 100% {
+    transform: scale(0.3);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 自定义下拉刷新样式 */
+.custom-refresh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f7f8fa;
+  transform: translateY(-100%);
+  transition: transform 0.3s;
+  z-index: 99;
+}
+
+.custom-refresh.refreshing {
+  transform: translateY(0);
+}
+
+.custom-refresh .loading-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 12rpx;
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 完成按钮样式 */
+.complete-btn {
+  background: #ff976a !important;
+  border-color: #ff976a !important;
+  color: #fff !important;
+  font-weight: bold !important;
+  border-radius: 4px !important;
+}
+
+.completed-btn {
+  background: #969799 !important;
+  border-color: #969799 !important;
+  color: #fff !important;
+  font-weight: normal !important;
+  border-radius: 4px !important;
+  opacity: 0.8;
+}
+
+.completion-time {
+  color: #1989fa !important;
+  font-weight: 500;
+}

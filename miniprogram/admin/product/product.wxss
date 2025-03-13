@@ -1,0 +1,66 @@
+.container {
+  padding: 20rpx;
+  background-color: #f7f8fa;
+  min-height: 100vh;
+}
+
+.upload-button {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed #dcdee0;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #969799;
+}
+
+.upload-button van-icon {
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+}
+
+.spec-btn {
+  margin: 8px !important;
+  border-radius: 8px !important;
+}
+
+.spec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -8px;  /* 抵消子元素的margin */
+}
+
+.spec-values {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+  border-bottom: 1px solid #eee;
+}
+
+.price-input-container {
+  display: flex;
+  align-items: center;
+  margin: 0 20rpx;
+}
+
+.price-label {
+  font-size: 28rpx;
+  color: #646566;
+  margin-right: 10rpx;
+}
+
+.price-input {
+  width: 160rpx;
+  height: 60rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  border: 1px solid #ebedf0;
+  border-radius: 4rpx;
+  background-color: #fff;
+}
+
+.price-input:focus {
+  border-color: #1989fa;
+}

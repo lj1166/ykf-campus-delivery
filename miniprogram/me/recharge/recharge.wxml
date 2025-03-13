@@ -1,0 +1,80 @@
+<view class="container">
+  <van-tabs active="{{ active }}" bindchange="onTabChange" swipeable sticky animated>
+    <!-- 充值中心 -->
+    <van-tab title="充值中心">
+      <view class="account-info">
+        <view class="info-item">
+          <text class="label">当前余额</text>
+          <text class="value">￥{{ userInfo.balance || 0 }}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">当前积分</text>
+          <text class="value">{{ userInfo.points || 0 }}</text>
+        </view>
+      </view>
+
+      <view class="recharge-options">
+        <view class="section-title">请选择充值金额</view>
+        <view class="options-grid">
+          <view 
+            class="option-item {{ selectedAmount === item.value ? 'selected' : '' }}" 
+            wx:for="{{ rechargeOptions }}" 
+            wx:key="value"
+            data-amount="{{ item.value }}"
+            bindtap="selectAmount"
+          >
+            <view class="amount">￥{{ item.value }}</view>
+            <view class="bonus" wx:if="{{ item.bonus }}">送{{ item.bonus }}积分</view>
+          </view>
+          <view class="option-item custom {{ selectedAmount === customAmount && customAmount > 0 ? 'selected' : '' }}">
+            <input 
+              class="custom-input" 
+              type="number" 
+              placeholder="其他整数金额" 
+              bindinput="onCustomAmountInput"
+            />
+          </view>
+        </view>
+      </view>
+
+      <view class="recharge-rules">
+        <view class="section-title">充值规则</view>
+        <view class="rule-item">1. 充值金额必须为整数</view>
+        <view class="rule-item">2. 充值金额将直接计入您的账户余额</view>
+        <view class="rule-item">3. 积分基础倍率为8倍，每多充值100元提高1倍，最高20倍</view>
+        <view class="rule-item">4. 充值50元获得400积分，充值1000元获得18000积分</view>
+        <view class="rule-item">5. 余额可用于订单支付，积分可在积分商城兑换商品</view>
+        <view class="rule-item">6. 充值金额不可退款，请谨慎选择金额</view>
+      </view>
+
+      <view class="btn-container">
+        <van-button 
+          type="primary" 
+          block 
+          round 
+          disabled="{{ !selectedAmount }}"
+          bind:click="rechargeNow"
+        >
+          立即充值
+        </van-button>
+      </view>
+    </van-tab>
+
+    <!-- 充值记录 -->
+    <van-tab title="充值记录">
+      <view class="records-list">
+        <block wx:if="{{ rechargeRecords.length > 0 }}">
+          <van-cell-group wx:for="{{ rechargeRecords }}" wx:key="_id" custom-class="record-item">
+            <van-cell title="充值金额" value="￥{{ item.amount }}" />
+            <van-cell title="获得积分" value="{{ item.pointsAdded }}" />
+            <van-cell title="充值时间" value="{{ item.createTime }}" />
+            <van-cell title="订单状态" value="{{ item.status === 'success' ? '充值成功' : '处理中' }}" />
+          </van-cell-group>
+        </block>
+        <view class="empty-records" wx:else>
+          <van-empty description="暂无充值记录" />
+        </view>
+      </view>
+    </van-tab>
+  </van-tabs>
+</view>

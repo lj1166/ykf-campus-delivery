@@ -1,0 +1,43 @@
+<view class="container">
+  <!-- 销售额统计区域 -->
+  <view class="statistics-section">
+    <view class="section-title">销售额统计</view>
+    <view class="data-cards">
+      <view class="data-card">
+        <view class="card-title">今日销售额</view>
+        <view class="card-value">¥{{salesData.today}}</view>
+      </view>
+      <view class="data-card">
+        <view class="card-title">本月销售额</view>
+        <view class="card-value">¥{{salesData.month}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单统计区域 -->
+  <view class="statistics-section">
+    <view class="section-title">订单统计</view>
+    <view class="data-cards">
+      <view class="data-card-group">
+        <view class="data-card">
+          <view class="card-title">今日订单数</view>
+          <view class="card-value">{{orderData.today}}</view>
+        </view>
+        <view class="data-card">
+          <view class="card-title">本月订单数</view>
+          <view class="card-value">{{orderData.month}}</view>
+        </view>
+      </view>
+      <view class="data-card-group">
+        <view class="data-card">
+          <view class="card-title">待配送订单</view>
+          <view class="card-value">{{orderData.todayPending}}</view>
+        </view>
+        <view class="data-card">
+          <view class="card-title">配送中订单</view>
+          <view class="card-value">{{orderData.todayDelivering}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

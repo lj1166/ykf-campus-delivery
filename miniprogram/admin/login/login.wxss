@@ -1,0 +1,29 @@
+/* admin/login/login.wxss */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #d5d9e2;
+}
+
+.login-box {
+  width: 80%;
+  padding: 30rpx;
+  background-color: #fff;
+  border-radius: 50rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.login-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30rpx;
+  color: #323233;
+}
+
+.btn-container {
+  margin-top: 40rpx;
+  padding: 0 20rpx;
+}

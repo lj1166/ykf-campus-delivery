@@ -1,0 +1,73 @@
+<view class="container">
+  <!-- 新用户兑换区域 -->
+  <view class="exchange-section">
+    <van-cell-group inset custom-class="card-shadow">
+      <van-cell title="新用户兑换" title-class="section-title" />
+      <view class="exchange-content">
+        <van-field
+          value="{{ exchangeCode }}"
+          placeholder="请输入好友的邀请码"
+          border="{{ false }}"
+          bind:change="onExchangeInput"
+          disabled="{{hasExchanged}}"
+        >
+          <van-button 
+            slot="button" 
+            type="primary" 
+            size="small" 
+            bind:tap="exchangeInviteCode"
+            disabled="{{hasExchanged}}"
+          >
+            {{hasExchanged ? '已兑换' : '立即兑换'}}
+          </van-button>
+        </van-field>
+        <view class="exchange-tips">
+          <van-icon name="warning-o" size="12px" color="#ff6b6b" />
+          <text>需储值满1元才能兑换邀请码 新用户奖励积分与优惠券</text>
+        </view>
+      </view>
+    </van-cell-group>
+  </view>
+
+  <!-- 我的邀请码区域 -->
+  <view class="invite-section">
+    <van-cell-group inset custom-class="card-shadow">
+      <van-cell title="我的邀请码" title-class="section-title" />
+      <view class="invite-content">
+        <block wx:if="{{hasInviteCode}}">
+          <view class="code-display">
+            <text class="code-text">{{inviteCode}}</text>
+            <van-button 
+              type="primary" 
+              size="small" 
+              bind:tap="copyInviteCode"
+              custom-class="copy-btn"
+            >复制</van-button>
+          </view>
+          <view class="invite-stats">
+            <view class="stat-item">
+              <text class="stat-num">{{inviteCount || 0}}</text>
+              <text class="stat-label">已邀请人数</text>
+            </view>
+            <view class="stat-item">
+              <text class="stat-num">{{totalPoints || 0}}</text>
+              <text class="stat-label">累计获得积分</text>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <van-button 
+            type="primary" 
+            block 
+            bind:tap="getInviteCode"
+            custom-class="get-code-btn"
+          >点击获取邀请码</van-button>
+        </block>
+        <view class="invite-tips">
+          <van-icon name="gift-o" size="14px" />
+          <text>每邀请1位好友注册可获得{{invitePoints}}积分奖励</text>
+        </view>
+      </view>
+    </van-cell-group>
+  </view>
+</view>

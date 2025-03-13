@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="search-header">
+    <van-search
+      value="{{ searchValue }}"
+      placeholder="请输入商品名称搜索"
+      show-action
+      bind:change="onSearchChange"
+      bind:search="onSearch"
+      bind:cancel="onCancel"
+    />
+  </view>
+
+  <scroll-view 
+    class="goods-list"
+    scroll-y
+    bindscrolltolower="onLoadMore"
+  >
+    <view wx:if="{{goodsList.length === 0}}" class="empty-state">
+      暂无相关商品
+    </view>
+    
+    <view class="goods-item" wx:for="{{ goodsList }}" wx:key="_id">
+      <image class="goods-image" src="{{ item.image }}" mode="aspectFill"></image>
+      <view class="goods-info">
+        <view class="goods-name">{{ item.name }}</view>
+        <view class="goods-description">{{ item.description }}</view>
+        <view class="goods-bottom">
+          <view class="goods-price">¥{{ item.price }}</view>
+          <view class="goods-status {{item.status === 1 ? 'on' : 'off'}}">
+            {{item.status === 1 ? '已上架' : '已下架'}}
+          </view>
+        </view>
+      </view>
+      <view class="action-buttons">
+        <van-button 
+          custom-class="edit-btn" 
+          size="small" 
+          type="primary"
+          bind:tap="handleEdit"
+          data-goods="{{item}}"
+        >编辑</van-button>
+        <van-button 
+          custom-class="status-btn" 
+          size="small" 
+          type="warning"
+          bind:tap="handleStatusChange"
+          data-id="{{item._id}}"
+          data-status="{{item.status}}"
+        >{{item.status === 1 ? '下架' : '上架'}}</van-button>
+        <van-button 
+          custom-class="delete-btn" 
+          size="small" 
+          type="danger"
+          bind:tap="handleDelete"
+          data-id="{{item._id}}"
+          data-image="{{item.image}}"
+        >删除</van-button>
+      </view>
+    </view>
+
+    <view class="loading-status" wx:if="{{ loadingMore }}">
+      <van-loading size="24px">加载中...</van-loading>
+    </view>
+    <view class="loading-status" wx:if="{{ noMoreData }}">
+      没有更多数据了
+    </view>
+  </scroll-view>
+</view> 

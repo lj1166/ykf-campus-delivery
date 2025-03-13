@@ -1,0 +1,148 @@
+<view class="container">
+  <view class="header">
+    <text class="title">优惠券管理</text>
+    <button class="add-btn" bindtap="handleAddCoupon">添加优惠券</button>
+  </view>
+
+  <view class="coupon-list">
+    <view class="coupon-item" wx:for="{{couponList}}" wx:key="_id">
+      <view class="coupon-info">
+        <view class="coupon-name">{{item.name}}</view>
+        <view class="coupon-desc">{{item.description}}</view>
+        <view class="coupon-details">
+          <text>满{{item.minPurchase}}减{{item.value}}</text>
+          <text>剩余数量：{{item.remainingQuantity}}/{{item.totalQuantity}}</text>
+          <text>有效期：{{item.validFrom}} 至 {{item.validTo}}</text>
+        </view>
+        <view class="coupon-status {{item.status === 'active' ? 'active' : 'inactive'}}">
+          {{item.status === 'active' ? '生效中' : '已失效'}}
+        </view>
+      </view>
+      <view class="coupon-actions">
+        <button class="edit-btn" bindtap="handleEdit" data-id="{{item._id}}">编辑</button>
+        <button class="delete-btn" bindtap="handleDelete" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+    
+    <view class="empty-list" wx:if="{{couponList.length === 0}}">
+      <text>暂无优惠券数据</text>
+    </view>
+  </view>
+
+  <!-- 表单弹窗 -->
+  <van-popup show="{{ showForm }}" position="bottom" custom-style="height: 90%" round>
+    <view class="form-container">
+      <view class="form-header">
+        <text class="form-title">{{isEdit ? '编辑优惠券' : '添加优惠券'}}</text>
+        <van-icon name="cross" bind:click="handleCancel" />
+      </view>
+      
+      <scroll-view scroll-y class="form-content">
+        <view class="form-group">
+          <view class="form-item">
+            <text class="label required">优惠券名称</text>
+            <input 
+              class="input"
+              value="{{formData.name}}"
+              placeholder="请输入优惠券名称"
+              data-field="name"
+              bindinput="handleInput"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label required">优惠券描述</text>
+            <textarea 
+              class="textarea"
+              value="{{formData.description}}"
+              placeholder="请输入优惠券描述"
+              data-field="description"
+              bindinput="handleInput"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label required">优惠券面值</text>
+            <input 
+              class="input"
+              type="digit"
+              value="{{formData.value}}"
+              placeholder="请输入优惠券面值"
+              data-field="value"
+              bindinput="handleInput"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label required">最低消费</text>
+            <input 
+              class="input"
+              type="digit"
+              value="{{formData.minPurchase}}"
+              placeholder="请输入最低消费金额"
+              data-field="minPurchase"
+              bindinput="handleInput"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label required">发行数量</text>
+            <input 
+              class="input"
+              type="number"
+              value="{{formData.totalQuantity}}"
+              placeholder="请输入发行数量"
+              data-field="totalQuantity"
+              bindinput="handleInput"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label required">剩余数量</text>
+            <input 
+              class="input"
+              type="number"
+              value="{{formData.remainingQuantity}}"
+              placeholder="请输入剩余数量"
+              data-field="remainingQuantity"
+              bindinput="handleInput"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label required">有效期</text>
+            <view class="date-picker">
+              <picker mode="date" value="{{formData.validFrom}}" bindchange="handleDateChange" data-field="validFrom">
+                <view class="picker">
+                  开始时间：{{formData.validFrom || '请选择开始时间'}}
+                </view>
+              </picker>
+              <picker mode="date" value="{{formData.validTo}}" bindchange="handleDateChange" data-field="validTo">
+                <view class="picker">
+                  结束时间：{{formData.validTo || '请选择结束时间'}}
+                </view>
+              </picker>
+            </view>
+          </view>
+
+          <view class="form-item">
+            <text class="label">状态</text>
+            <radio-group class="status-group" bindchange="handleInput" data-field="status">
+              <label class="radio">
+                <radio value="active" checked="{{formData.status === 'active'}}"/>生效中
+              </label>
+              <label class="radio">
+                <radio value="inactive" checked="{{formData.status === 'inactive'}}"/>已失效
+              </label>
+            </radio-group>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="form-footer">
+        <van-button type="primary" block bind:click="handleSubmit">保存</van-button>
+        <van-button type="default" block bind:click="handleCancel">取消</van-button>
+      </view>
+    </view>
+  </van-popup>
+</view> 

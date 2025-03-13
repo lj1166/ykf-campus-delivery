@@ -1,0 +1,127 @@
+<view class="container">
+  <view class="dialog-form">
+    <van-field
+      value="{{ formData.name }}"
+      label="商品名称"
+      placeholder="请输入商品名称"
+      bind:change="onNameChange"
+      required
+    />
+    
+    <!-- 商品分类选择器 -->
+    <view class="form-section">
+      <view class="section-title">商品分类</view>
+      <view class="category-picker" bind:tap="showCategoryPicker">
+        <text wx:if="{{formData.category_name}}">{{formData.category_name}}</text>
+        <text wx:else class="placeholder">请选择商品分类</text>
+        <van-icon name="arrow" />
+      </view>
+    </view>
+
+    <van-field
+      value="{{ formData.price }}"
+      label="基础价格"
+      type="digit"
+      placeholder="请输入商品基础价格"
+      bind:change="onPriceChange"
+      required
+    />
+    <van-field
+      value="{{ formData.description }}"
+      label="商品描述"
+      type="textarea"
+      placeholder="请输入商品描述"
+      autosize
+      bind:change="onDescriptionChange"
+      required
+    />
+
+    
+    <!-- 规格管理部分 -->
+    <view class="specs-section">
+      <view class="section-title">商品规格</view>
+      <view wx:for="{{ formData.specs }}" wx:for-item="spec" wx:for-index="specIndex" wx:key="specIndex" class="spec-item">
+        <van-field
+          value="{{ spec.type }}"
+          label="规格类型"
+          placeholder="请输入规格类型（如颜色）"
+          data-spec-index="{{ specIndex }}"
+          bind:change="onSpecTypeChange"
+          required
+        />
+
+        <view class="spec-values" wx:for="{{ spec.values }}" wx:for-item="val" wx:for-index="valIndex" wx:key="valIndex">
+          <van-field
+            value="{{ val.value }}"
+            placeholder="规格值"
+            border="{{ false }}"
+            data-spec-index="{{ specIndex }}"
+            data-val-index="{{ valIndex }}"
+            bind:change="onSpecValueChange"
+          />
+          <view class="price-input-container">
+            <text class="price-label">价格</text>
+            <input
+              class="price-input"
+              type="digit"
+              value="{{ val.price }}"
+              placeholder="请输入价格"
+              data-spec-index="{{ specIndex }}"
+              data-val-index="{{ valIndex }}"
+              bindinput="onSpecPriceChange"
+            />
+          </view>
+          <van-icon name="cross" bindtap="removeSpecValue" data-spec-index="{{ specIndex }}" data-val-index="{{ valIndex }}" />
+        </view>
+
+        <view class="spec-actions">
+          <van-button custom-class="spec-btn" size="small" type="primary" bind:tap="addSpecValue" data-spec-index="{{ specIndex }}">添加规格值</van-button>
+          <van-button custom-class="spec-btn" size="small" type="danger" bind:tap="removeSpec" data-spec-index="{{ specIndex }}">删除规格类型</van-button>
+        </view>
+      </view>
+
+      <van-button custom-class="spec-btn" block type="primary" bind:tap="addSpec">添加规格类型</van-button>
+    </view>
+
+    <view class="upload-section">
+      <view class="section-title">商品图片</view>
+      <view class="image-upload-area">
+        <view class="image-preview" wx:if="{{ formData.image }}">
+          <image src="{{ formData.image }}" mode="aspectFill"></image>
+          <van-icon name="clear" class="clear-icon" bind:tap="removeImage" />
+        </view>
+        <view class="upload-button" bind:tap="uploadImages" wx:else>
+          <van-icon name="plus" />
+          <text>上传图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-footer">
+      <block wx:if="{{isEdit}}">
+        <van-button type="info" bind:tap="onUpdate">更新商品</van-button>
+      </block>
+      <block wx:else>
+        <van-button type="primary" bind:tap="onSubmit">上传商品</van-button>
+      </block>
+    </view>
+  </view>
+
+  <!-- 添加分类选择器弹出层 -->
+  <van-popup
+    show="{{ showCategoryPicker }}"
+    position="bottom"
+    round
+    bind:close="onCategoryPickerClose"
+  >
+    <van-picker
+      show-toolbar
+      title="选择商品分类"
+      columns="{{ categories }}"
+      bind:confirm="onCategoryConfirm"
+      bind:cancel="onCategoryPickerClose"
+    />
+  </van-popup>
+
+  <van-toast id="van-toast" />
+</view>

@@ -1,0 +1,133 @@
+<view class="container">
+  <view class="header">
+    <text class="title">积分商城商品管理</text>
+    <button class="add-btn" bindtap="handleAddProduct">添加商品</button>
+  </view>
+
+  <view class="product-list">
+    <view class="product-item" wx:for="{{productList}}" wx:key="_id">
+      <image class="product-image" src="{{item.image}}" mode="aspectFill" binderror="handleImageError" data-index="{{index}}"></image>
+      <view class="product-info">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-desc">{{item.description}}</view>
+        <view class="product-details">
+          <text class="points">积分：{{item.points}}</text>
+          <text class="stock">库存：{{item.stock}}</text>
+        </view>
+        <view class="product-status {{item.status === 'active' ? 'active' : 'inactive'}}">
+          {{item.status === 'active' ? '上架中' : '已下架'}}
+        </view>
+      </view>
+      <view class="product-actions">
+        <button class="edit-btn" bindtap="handleEdit" data-id="{{item._id}}">编辑</button>
+        <button class="delete-btn" bindtap="handleDelete" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+
+    <view class="empty-list" wx:if="{{productList.length === 0}}">
+      <text>暂无商品数据</text>
+    </view>
+  </view>
+
+  <!-- 表单弹窗 -->
+  <van-popup 
+    show="{{ showForm }}" 
+    position="bottom" 
+    custom-style="height: 90%; border-radius: 24rpx 24rpx 0 0;" 
+    round
+    bind:close="handleCancel"
+  >
+    <view class="form-container">
+      <view class="form-header">
+        <text class="form-title">{{isEdit ? '编辑商品' : '添加商品'}}</text>
+        <van-icon name="cross" size="44rpx" color="#999" bind:click="handleCancel" />
+      </view>
+      
+      <scroll-view scroll-y class="form-content">
+        <view class="form-group">
+          <view class="form-item">
+            <text class="label required">商品名称</text>
+            <input 
+              class="input"
+              value="{{formData.name}}"
+              placeholder="请输入商品名称"
+              data-field="name"
+              bindinput="handleInput"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label required">商品描述</text>
+            <textarea 
+              class="textarea"
+              value="{{formData.description}}"
+              placeholder="请输入商品描述"
+              data-field="description"
+              bindinput="handleInput"
+              maxlength="200"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label required">所需积分</text>
+            <input 
+              class="input"
+              type="number"
+              value="{{formData.points}}"
+              placeholder="请输入所需积分"
+              data-field="points"
+              bindinput="handleInput"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label required">库存数量</text>
+            <input 
+              class="input"
+              type="number"
+              value="{{formData.stock}}"
+              placeholder="请输入库存数量"
+              data-field="stock"
+              bindinput="handleInput"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="label">商品状态</text>
+            <radio-group class="status-group" bindchange="handleInput" data-field="status">
+              <label class="radio">
+                <radio value="active" checked="{{formData.status === 'active'}}"/>上架中
+              </label>
+              <label class="radio">
+                <radio value="inactive" checked="{{formData.status === 'inactive'}}"/>已下架
+              </label>
+            </radio-group>
+          </view>
+
+          <view class="form-item">
+            <text class="label required">商品图片</text>
+            <view class="image-upload" bindtap="handleChooseImage">
+              <block wx:if="{{formData.image}}">
+                <image 
+                  src="{{formData.image}}" 
+                  mode="aspectFill" 
+                  class="preview-image"
+                  binderror="handleImageError"
+                ></image>
+              </block>
+              <view wx:else class="upload-placeholder">
+                <van-icon name="photograph" size="48rpx" color="#999" />
+                <text>点击上传图片</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="form-footer">
+        <button class="submit-btn" bindtap="handleSubmit">保存</button>
+        <button class="cancel-btn" bindtap="handleCancel">取消</button>
+      </view>
+    </view>
+  </van-popup>
+</view> 

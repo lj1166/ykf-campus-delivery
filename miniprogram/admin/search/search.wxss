@@ -1,0 +1,144 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f7f8fa;
+}
+
+.search-header {
+  background: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.goods-list {
+  flex: 1;
+  margin-top: 108rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.goods-item {
+  display: flex;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  align-items: flex-start;
+}
+
+.goods-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.goods-info {
+  flex: 1;
+  margin-left: 20rpx;
+  margin-right: 20rpx;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goods-description {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.goods-bottom {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.goods-price {
+  font-size: 32rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.goods-status {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+}
+
+.goods-status.on {
+  color: #07c160;
+  background: rgba(7, 193, 96, 0.1);
+}
+
+.goods-status.off {
+  color: #ff4d4f;
+  background: rgba(255, 77, 79, 0.1);
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  flex-shrink: 0;
+  width: 120rpx;
+}
+
+.edit-btn,
+.status-btn,
+.delete-btn {
+  width: 100% !important;
+  min-width: unset !important;
+  border: none !important;
+  border-radius: 6rpx !important;
+  color: #fff !important;
+  font-size: 24rpx !important;
+  padding: 0 12rpx !important;
+  height: 52rpx !important;
+  line-height: 52rpx !important;
+}
+
+.edit-btn {
+  background-color: #07c160 !important;
+}
+
+.status-btn {
+  background-color: #1890ff !important;
+}
+
+.delete-btn {
+  background-color: #ff4d4f !important;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.loading-status {
+  text-align: center;
+  padding: 20rpx;
+  color: #999;
+  font-size: 24rpx;
+} 

@@ -1,0 +1,117 @@
+.container {
+  padding: 32rpx;
+  background: #f7f8fa;
+  min-height: 100vh;
+}
+
+.category-list {
+  margin-top: 24rpx;
+}
+
+.swipe-cell {
+  margin: 0 0 10px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.swipe-cell:active {
+  transform: scale(0.98);
+}
+
+.category-item {
+  padding: 28rpx;
+}
+
+.category-item .van-cell {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.category-item .van-cell__title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.category-item .van-cell__value {
+  color: #666;
+  font-size: 28rpx;
+}
+
+.btn-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.btn-container .van-button {
+  height: 100%;
+  min-width: 80px;
+  border-radius: 4px;
+}
+
+.btn-container .van-button--primary {
+  background: #4fc08d;
+}
+
+.btn-container .van-button--danger {
+  background: #ee0a24;
+}
+
+.btn-container .van-button__text {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+#category-dialog .van-dialog__header {
+  font-weight: 600;
+  padding: 32rpx 32rpx 16rpx;
+}
+
+#category-dialog .van-dialog__content {
+  padding: 16rpx 32rpx 32rpx;
+}
+
+.van-field {
+  margin-bottom: 24rpx !important;
+  background: #f7f8fa !important;
+  border-radius: 12rpx !important;
+  padding: 16rpx 24rpx !important;
+}
+
+.van-field__label {
+  color: #333 !important;
+  font-size: 28rpx !important;
+  font-weight: 500 !important;
+}
+
+.van-field__input {
+  font-size: 28rpx !important;
+}
+
+.action-button {
+  position: fixed;
+  bottom: 30px;
+  left: 16px;
+  right: 16px;
+  width: calc(100% - 32px) !important;
+  height: 88rpx !important;
+  line-height: 88rpx !important;
+  border-radius: 44rpx !important;
+  font-size: 32rpx !important;
+  font-weight: 500 !important;
+  background: linear-gradient(135deg, #4fc08d 0%, #3da978 100%) !important;
+  border: none !important;
+  box-shadow: 0 8rpx 24rpx rgba(79, 192, 141, 0.3);
+  transition: all 0.3s ease;
+}
+
+.action-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(79, 192, 141, 0.2);
+}

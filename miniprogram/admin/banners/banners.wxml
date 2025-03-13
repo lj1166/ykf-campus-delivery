@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="header">
+    <text class="title">轮播图管理</text>
+    <view class="add-btn" bindtap="showAddModal">添加轮播图</view>
+  </view>
+  
+  <view class="banner-list" wx:if="{{banners.length > 0}}">
+    <view class="banner-item" wx:for="{{banners}}" wx:key="_id">
+      <image class="banner-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
+      <view class="banner-info">
+        <text class="banner-title">{{item.title || '未命名轮播图'}}</text>
+        <view class="banner-actions">
+          <view class="action-btn edit-btn" data-index="{{index}}" bindtap="handleEdit">编辑</view>
+          <view class="action-btn delete-btn" data-id="{{item._id}}" bindtap="handleDelete">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="no-data" wx:else>
+    暂无轮播图，请添加
+  </view>
+  
+  <!-- 添加/编辑轮播图弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal && !showCropper}}">
+    <view class="modal-content">
+      <view class="form-item">
+        <text class="form-label">轮播图标题</text>
+        <input class="form-input" placeholder="请输入轮播图标题" value="{{formData.title}}" bindinput="onTitleInput" />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">链接地址(可选)</text>
+        <input class="form-input" placeholder="请输入链接地址" value="{{formData.linkUrl}}" bindinput="onLinkUrlInput" />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">显示顺序</text>
+        <input class="form-input" type="number" placeholder="请输入显示顺序" value="{{formData.order}}" bindinput="onOrderInput" />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">轮播图片</text>
+        <image wx:if="{{tempImageUrl}}" class="preview-image" src="{{tempImageUrl}}" mode="aspectFill"></image>
+        <view class="upload-area" bindtap="chooseImage" wx:else>
+          <text>点击选择图片</text>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <view class="modal-btn cancel-btn" bindtap="hideModal">取消</view>
+        <view class="modal-btn confirm-btn" bindtap="submitForm">确定</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 图片裁剪组件 -->
+  <view class="cropper-wrapper" wx:if="{{showCropper}}">
+    <canvas 
+      canvas-id="cropperCanvas" 
+      class="cropper-canvas" 
+      style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+    ></canvas>
+    
+    <view class="cropper-tips">
+      <text>请调整图片位置和大小，白色框内为裁剪区域</text>
+    </view>
+    
+    <view class="cropper-buttons">
+      <view class="cropper-btn cancel-btn" bindtap="cancelCropper">取消</view>
+      <view class="cropper-btn confirm-btn" bindtap="confirmCropper">确定</view>
+    </view>
+  </view>
+</view> 

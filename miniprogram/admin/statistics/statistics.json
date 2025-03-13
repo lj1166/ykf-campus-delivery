@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "营业额与订单统计",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f5f5"
+}
