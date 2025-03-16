@@ -1,0 +1,9 @@
+{
+  "name": "uploadAvatar",
+  "version": "1.0.0",
+  "description": "Upload user avatar to cloud storage",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

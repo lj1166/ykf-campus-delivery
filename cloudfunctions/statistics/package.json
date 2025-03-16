@@ -1,0 +1,14 @@
+{
+  "name": "statistics",
+  "version": "1.0.0",
+  "description": "统计数据云函数",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

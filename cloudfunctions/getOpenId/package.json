@@ -1,0 +1,9 @@
+{
+  "name": "get-openid",
+  "version": "1.0.0",
+  "description": "Get user openid from cloud context",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
