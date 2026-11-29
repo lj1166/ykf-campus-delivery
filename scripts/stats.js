@@ -7,7 +7,7 @@ const fs = require('fs')
 const path = require('path')
 
 const ROOT = path.resolve(__dirname, '..')
-const IGNORE_DIRS = new Set(['node_modules', 'miniprogram_npm', '.git', '.idea', 'screenshots'])
+const IGNORE_DIRS = new Set(['node_modules', 'miniprogram_npm', '.git', '.idea'])
 const COUNT_EXT = new Set(['.js', '.wxml', '.wxss'])
 const SKIP_FILES = new Set(['package-lock.json'])
 
